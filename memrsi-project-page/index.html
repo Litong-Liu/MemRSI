@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MemRSI Project Page</title>
+<meta name="description" content="MemRSI: Learning Self-Improving Memory Agents via Recursive Policy–Harness Evolution. Method and interactive results.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Layout idea: a calm left-aligned column on near-white. Interactive figures sit in thin-outlined
+     cards with a small pastel offset shadow, echoing the sticker style of the paper's figures. */
+  --ink:#252A3D; --ink-2:#4C5369; --ink-3:#7C8399;
+  --paper:#FAFAFD; --card:#FFFFFF; --line:#E3E6F0; --wash:#F1F3FA; --shadow:#DCE2F7; --shadow-2:#BFC9EE;
+  --blue:#4C7EF3; --blue-soft:#D9E5FF; --blue-deep:#2D5BD0;
+  --gray:#A3ABBD; --peach:#F2A25C; --mint:#3FB68B; --lilac:#9D7CF0; --rose:#EC7193; --mist:#D9DDE8;
+  --state:#DFF4EA; --history:#FDF0CC; --records:#DFE9FF; --rose-soft:#FCE1E8; --lilac-soft:#EAE2FF; --mint-soft:#CFEFE1;
+  --good:#1F8A5C; --bad:#C2456A;
+  --display:"Bricolage Grotesque","Figtree",system-ui,sans-serif;
+  --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"Aptos Mono","JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:68px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--blue-deep);text-underline-offset:3px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2.5px solid var(--blue-deep);outline-offset:2px;border-radius:8px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(1.5rem,2.7vw,2.05rem);line-height:1.15;font-weight:800}
+h3{font-size:1.1rem;line-height:1.3;font-weight:700}
+p{margin:0}
+sub,sup{font-size:.7em;line-height:0}
+mark{background:var(--history);color:inherit;padding:.05em .3em;border-radius:6px}
+mark.m{background:var(--state)} mark.b{background:var(--records)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.prose{max-width:64ch;color:var(--ink-2)}
+.prose strong{color:var(--ink)}
+.stack{display:flex;flex-direction:column;gap:14px}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--card);padding:8px 12px;z-index:99}
+
+.nav{position:sticky;top:0;z-index:20;background:rgba(250,250,253,.9);backdrop-filter:blur(8px);border-bottom:1.5px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:18px;height:52px}
+.brand{font-family:var(--display);font-weight:800;font-size:1.15rem;color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand span{color:var(--blue)}
+.nav nav{display:flex;gap:2px;overflow-x:auto;flex:1;min-width:0;scrollbar-width:none}
+.nav nav a{color:var(--ink-2);text-decoration:none;font-weight:600;font-size:.9rem;padding:5px 10px;border-radius:999px;white-space:nowrap}
+.nav nav a:hover{background:var(--wash);color:var(--ink)}
+
+.card{background:var(--card);border:1.5px solid var(--ink);border-radius:18px;box-shadow:4px 4px 0 var(--shadow)}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.92rem;padding:8px 16px;border:1.5px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink);text-decoration:none;box-shadow:2px 2px 0 var(--shadow-2);transition:transform .08s,box-shadow .08s}
+.btn:hover{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--shadow-2)}
+.btn:active{transform:translate(2px,2px);box-shadow:none}
+.btn.primary{background:var(--blue);color:#fff}
+.btn.small{padding:4px 12px;font-size:.82rem}
+.btn[aria-pressed="true"]{background:var(--ink);color:#fff}
+
+.hero{padding:48px 0 32px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.96fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(3rem,7.5vw,5.2rem);line-height:.92;font-weight:800;letter-spacing:-.03em}
+.hero h1 b{color:var(--blue);font-weight:800}
+.hero h1 i{font-style:normal;color:#F5C54B;font-size:.36em;vertical-align:.95em;margin-left:.12em}
+.hero .sub{font-family:var(--display);font-weight:700;font-size:clamp(1.15rem,2.1vw,1.5rem);line-height:1.25;margin-top:12px;max-width:26ch}
+.hero .lede{margin-top:14px;color:var(--ink-2);max-width:54ch}
+.authors{margin-top:18px;font-size:.9rem;line-height:1.7}
+.authors .a{white-space:nowrap}
+.affil{margin-top:6px;font-size:.8rem;color:var(--ink-3);line-height:1.5}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.hero-fig{padding:16px 16px 12px;margin:0}
+.figcap{font-size:.82rem;color:var(--ink-3);line-height:1.45;margin-top:8px}
+.chart-title{font-family:var(--mono);font-size:.8rem;font-weight:700}
+svg text{font-family:var(--mono)}
+.svgbox{overflow-x:auto}
+.svgbox svg{display:block;width:100%;height:auto}
+@keyframes draw{from{stroke-dashoffset:var(--len)}to{stroke-dashoffset:0}}
+@keyframes pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1)}}
+.draw{stroke-dasharray:var(--len);animation:draw 1.4s ease-out both}
+.pop{transform-box:fill-box;transform-origin:center;animation:pop .3s ease-out both}
+@media (prefers-reduced-motion:reduce){.draw,.pop{animation:none}html{scroll-behavior:auto}}
+
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:8px}
+.fact{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:16px 18px}
+.fact .n{font-family:var(--display);font-weight:800;font-size:clamp(1.6rem,3vw,2.1rem);line-height:1;letter-spacing:-.02em}
+.fact .l{margin-top:6px;font-size:.86rem;color:var(--ink-2);line-height:1.4}
+
+section{padding:64px 0 0}
+.sec-head{display:flex;flex-direction:column;gap:12px;margin-bottom:22px}
+.two{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:32px;align-items:start}
+.figbtn{padding:10px;border:1.5px solid var(--ink);border-radius:18px;background:var(--card);box-shadow:4px 4px 0 var(--shadow);display:block;width:100%;text-align:left}
+.figbtn img{border-radius:10px;width:100%}
+.figbtn .hint{display:block;font-size:.78rem;color:var(--ink-3);margin-top:8px;font-weight:600}
+
+.bank{padding:18px}
+.bank-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.sess{display:flex;flex-wrap:wrap;gap:8px}
+.sess button{border:1.5px solid var(--ink);background:var(--card);border-radius:999px;padding:4px 6px 4px 12px;font-family:var(--mono);font-size:.78rem;font-weight:700;display:flex;gap:8px;align-items:center}
+.sess button[aria-current="true"]{background:var(--ink);color:#fff}
+.sess button.done{background:var(--wash)}
+.op{font-family:var(--mono);font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:999px;border:1.25px solid var(--ink);color:var(--ink)}
+.op.ADD{background:var(--state)}.op.UPDATE{background:var(--records)}.op.NOOP{background:var(--wash)}.op.DELETE{background:var(--rose-soft)}
+.ctrl{display:flex;gap:8px;flex-wrap:wrap}
+.bank-now{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:14px}
+.bank-now > div{background:var(--wash);border-radius:12px;padding:10px 14px;font-size:.9rem}
+.bank-now b{display:block;font-size:.74rem;font-family:var(--mono);color:var(--ink-3);margin-bottom:3px;font-weight:700}
+.layers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.layer{border:1.5px solid var(--ink);border-radius:14px;padding:12px 14px;min-height:142px}
+.layer.state{background:var(--state)}.layer.history{background:var(--history)}.layer.records{background:var(--records)}
+.layer h4{margin:0;font-family:var(--display);font-size:1rem}
+.layer .gloss{font-size:.76rem;font-style:italic;color:var(--ink-2);margin-bottom:8px}
+.layer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px;font-size:.86rem;line-height:1.35}
+.layer li{background:rgba(255,255,255,.7);border-radius:8px;padding:5px 9px;border:1.25px solid transparent}
+.layer li.new{border-color:var(--ink);background:#fff;font-weight:600}
+.layer li.old{text-decoration:line-through;color:var(--ink-3);background:transparent}
+.layer li.empty{background:transparent;color:var(--ink-3);font-style:italic;padding-left:0}
+.trace{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:.84rem}
+.trace span.n{border:1.25px solid var(--ink);border-radius:999px;padding:3px 11px;background:var(--card);font-weight:600}
+.trace i{font-style:normal;color:var(--ink-3);font-family:var(--mono)}
+.formula{font-family:var(--mono);font-size:.86rem;background:var(--wash);border-radius:10px;padding:8px 14px;display:inline-block}
+
+.comps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.comp{border:1.5px solid var(--ink);border-radius:14px;padding:12px 14px;font-size:.88rem;line-height:1.45;color:var(--ink-2)}
+.comp b{display:block;font-family:var(--display);font-size:1rem;color:var(--ink);margin-bottom:2px}
+.comp.mem{background:var(--rose-soft)}.comp.sig{background:var(--mint-soft)}.comp.opt{background:var(--records)}
+.loop{padding:18px}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.steps button{border:1.5px solid var(--ink);border-radius:14px;background:var(--card);padding:9px 12px;text-align:left;display:flex;align-items:center;gap:8px;min-height:48px}
+.steps button .k{font-family:var(--mono);font-size:.72rem;font-weight:700;width:21px;height:21px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;flex:none}
+.steps button .t{font-family:var(--display);font-weight:700;font-size:.95rem;line-height:1.15}
+.steps button[aria-selected="true"]{background:var(--history)}
+.step-body{margin-top:12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:start}
+.step-body p{font-size:.95rem;color:var(--ink-2);max-width:70ch;min-height:3.1em}
+.loopback{margin-top:8px;font-size:.8rem;color:var(--ink-3);font-family:var(--mono)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-family:var(--mono);font-size:.72rem;font-weight:700;border:1.25px solid var(--ink);border-radius:999px;padding:2px 9px;background:var(--card);white-space:nowrap}
+.chip.sig{background:var(--mint-soft)}.chip.opt{background:var(--blue-soft)}.chip.both{background:var(--lilac-soft)}.chip.mem{background:var(--rose-soft)}
+.chip.ok{background:var(--mint-soft)}.chip.no{background:var(--rose-soft)}.chip.na{background:var(--wash)}
+
+.explorer{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:18px;align-items:stretch}
+.panel{padding:16px 18px}
+.detail{padding:18px;display:flex;flex-direction:column;gap:10px}
+.detail .big{font-family:var(--display);font-weight:800;font-size:1.7rem;line-height:1.1}
+.detail dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:.88rem}
+.detail dt{color:var(--ink-3)}.detail dd{margin:0;font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.76rem;color:var(--ink-2);margin-top:10px;font-family:var(--mono)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend .h{font-family:var(--body);font-weight:600;gap:0}
+.sw{width:12px;height:12px;border-radius:4px;border:1.25px solid var(--ink);display:inline-block;flex:none}
+.sw.dot{border-radius:50%}
+.sw.hatch{background:repeating-linear-gradient(45deg,#fff 0 3px,var(--gray) 3px 5px)}
+.node{cursor:pointer}
+.node:focus{outline:none}
+.node:focus-visible .ring,.node.sel .ring{opacity:1}
+.ring{opacity:0}
+
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.find{padding:18px;display:flex;flex-direction:column;gap:10px}
+.find p{font-size:.9rem;color:var(--ink-2)}
+.takeaways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 28px;margin:20px 0 0;padding:0;list-style:none}
+.takeaways li{font-size:.93rem;color:var(--ink-2);padding-left:18px;position:relative}
+.takeaways li::before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;border-radius:50%;background:var(--blue);border:1.25px solid var(--ink)}
+.takeaways b{color:var(--ink)}
+
+.bar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:14px}
+.seg{display:inline-flex;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden;background:var(--card)}
+.seg button{border:0;background:transparent;padding:5px 13px;font-weight:700;font-size:.84rem}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.field{display:flex;align-items:center;gap:8px;font-size:.84rem;font-weight:600}
+select{font:inherit;font-weight:600;font-size:.84rem;border:1.5px solid var(--ink);border-radius:999px;padding:5px 12px;background:var(--card);color:var(--ink)}
+.toggle{border:1.5px solid var(--ink);border-radius:999px;background:var(--card);padding:3px 12px;font-size:.8rem;font-weight:700}
+.toggle[aria-pressed="false"]{color:var(--ink-3);border-color:var(--gray);border-style:dashed;text-decoration:line-through}
+
+.hb{display:flex;flex-direction:column;gap:4px}
+.hb-row{display:grid;grid-template-columns:minmax(96px,var(--lab,190px)) minmax(0,1fr);gap:10px;align-items:center;font-size:.84rem;border-radius:8px}
+.hb-row:hover{background:var(--wash)}
+.hb-label{text-align:right;line-height:1.2;color:var(--ink-2);font-weight:600}
+.hb-row.hl .hb-label{color:var(--ink);font-weight:700}
+.hb-track{display:flex;align-items:center;gap:8px;min-width:0}
+.hb-bar{height:16px;flex:0 0 calc(var(--w) * (100% - 62px));border:1.25px solid var(--ink);border-left-width:0;border-radius:0 6px 6px 0;min-width:2px}
+.hb-val{font-family:var(--mono);font-size:.78rem;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.axisnote{font-family:var(--mono);font-size:.72rem;color:var(--ink-3);margin-top:8px;line-height:1.5}
+.mini-h{font-family:var(--mono);font-size:.76rem;font-weight:700;margin-top:6px}
+
+.db{display:flex;flex-direction:column;gap:2px}
+.db-row{display:grid;grid-template-columns:minmax(92px,var(--lab,170px)) minmax(0,1fr) 60px;gap:10px;align-items:center;font-size:.84rem;padding:2px 0;border-radius:8px}
+.db-row:hover{background:var(--wash)}
+.db-label{text-align:right;font-weight:600;color:var(--ink-2);line-height:1.2}
+.db-track{position:relative;height:36px;--y:26px;margin:0 30px;background:linear-gradient(var(--line),var(--line)) 0 var(--y)/100% 1.5px no-repeat}
+.db-track.flat{height:26px;--y:13px}
+.db-track.flat .db-v{top:13px}
+.db-seg{position:absolute;top:var(--y);height:6px;margin-top:-3px;background:var(--blue-soft);border-radius:3px}
+.db-pt{position:absolute;top:var(--y);width:13px;height:13px;margin:-6.5px 0 0 -6.5px;border-radius:50%;border:1.5px solid var(--ink);background:var(--card)}
+.db-pt.sm{width:10px;height:10px;margin:-5px 0 0 -5px;border-width:1.25px}
+.db-pt.dia{border-radius:2px;transform:rotate(45deg)}
+.db-v{position:absolute;top:8px;transform:translateY(-50%);font-family:var(--mono);font-size:.72rem;font-weight:700;white-space:nowrap}
+.db-gain{font-family:var(--mono);font-weight:700;font-size:.82rem;color:var(--good)}
+
+details{margin-top:12px}
+summary{cursor:pointer;font-weight:700;font-size:.86rem;color:var(--ink-2)}
+.tablebox{overflow-x:auto;margin-top:10px;border:1.5px solid var(--line);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.8rem;font-variant-numeric:tabular-nums}
+th,td{padding:5px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--card)}
+thead th{font-family:var(--mono);font-size:.72rem;background:var(--wash)}
+thead th:first-child{background:var(--wash)}
+tr.grp td{font-weight:700;font-size:.74rem;color:var(--ink-3);background:var(--paper);text-align:left}
+tr.ours td,tr.ours td:first-child{background:#EEF3FF;font-weight:700}
+
+pre{margin:0;font-family:var(--mono);font-size:.78rem;line-height:1.55;white-space:pre-wrap;word-break:break-word}
+.bib{padding:18px;position:relative}
+.bib .btn{position:absolute;top:12px;right:12px}
+footer{margin-top:72px;border-top:1.5px solid var(--line);padding:22px 0 36px;font-size:.84rem;color:var(--ink-3)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+
+#tip{position:fixed;z-index:50;pointer-events:none;background:var(--ink);color:#fff;font-size:.78rem;line-height:1.45;padding:7px 10px;border-radius:10px;max-width:280px;font-family:var(--mono)}
+dialog{border:1.5px solid var(--ink);border-radius:18px;padding:16px;max-width:min(1280px,94vw);box-shadow:5px 5px 0 var(--shadow-2);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(37,42,61,.55)}
+dialog img{max-height:78vh;width:auto;margin:0 auto}
+dialog .row{display:flex;justify-content:space-between;gap:16px;align-items:start;margin-top:12px}
+dialog p{font-size:.86rem;color:var(--ink-2);max-width:80ch}
+
+@media (max-width:900px){
+  .hero-grid,.two,.explorer{grid-template-columns:minmax(0,1fr)}
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .duo,.trio,.takeaways,.comps{grid-template-columns:minmax(0,1fr)}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .layers,.bank-now{grid-template-columns:minmax(0,1fr)}
+  .layer{min-height:0}
+  .step-body{grid-template-columns:minmax(0,1fr)}
+  .db-row{grid-template-columns:84px minmax(0,1fr) 50px}
+  .hb-row{grid-template-columns:96px minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Mem<span>RSI</span></a>
+    <nav aria-label="Sections">
+      <a href="#environment">Memory</a>
+      <a href="#evolution">Evolution</a>
+      <a href="#results">Results</a>
+      <a href="#analysis">Analysis</a>
+      <a href="#cite">Cite</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap hero" id="top">
+  <div class="hero-grid">
+    <div>
+      <h1>Mem<b>RSI</b><i aria-hidden="true">✦</i></h1>
+      <p class="sub">Learning Self-Improving Memory Agents via Recursive Policy–Harness Evolution</p>
+      <p class="lede">Memory policy learning typically relies on a harness designed in advance. As the policy improves, its learning needs change, and a fixed harness can limit further improvement. In MemRSI, the memory manager identifies its current bottlenecks from its own memory experience, <mark class="m">revises the harness</mark>, and keeps a revision only when further learning improves memory utility.</p>
+      <p class="authors" id="authors"></p>
+      <p class="affil"><sup>1</sup>Meta AI, <sup>2</sup>Georgia Institute of Technology, <sup>3</sup>University of Illinois Urbana-Champaign, <sup>4</sup>Stanford University, <sup>5</sup>National University of Singapore. <sup>*</sup>Equal contribution, <sup>†</sup>Project lead.</p>
+      <div class="cta" id="cta">
+        <a class="btn primary" id="link-paper" href="https://arxiv.org/abs/2611.36706">Paper on arXiv</a>
+        <a class="btn" id="link-code" href="#" hidden>Code</a>
+        <a class="btn" href="#cite">BibTeX</a>
+      </div>
+    </div>
+    <figure class="card hero-fig">
+      <div class="chart-title">Mem-Gallery judge score (%), 9B memory manager</div>
+      <div class="svgbox" id="hero-chart"></div>
+      <figcaption class="figcap">SC-GRPO saturates at E<sub>0</sub> under the initial harness. Each retained harness revision (E<sub>1</sub> to E<sub>4</sub>) raises the score further. Matched continuation, which keeps training E<sub>0</sub> under the initial harness, ends at 84.4.</figcaption>
+    </figure>
+  </div>
+
+  <div class="facts">
+    <div class="fact"><div class="n">+8.6</div><div class="l">average judge points over the strongest controlled baseline on three main benchmarks</div></div>
+    <div class="fact"><div class="n">7 of 7</div><div class="l">unseen settings improved by a Mem-Gallery-only policy without adaptation, by up to 11.3 points</div></div>
+    <div class="fact"><div class="n">4B to 27B</div><div class="l">memory managers benefit, and the learned memory extends to GPT and Claude answer agents</div></div>
+    <div class="fact"><div class="n">48.4%</div><div class="l">median token reduction of the learned bank relative to UniversalRAG over 14 histories</div></div>
+  </div>
+</div>
+
+<section id="problem">
+  <div class="wrap two">
+    <div class="stack">
+      <h2>A fixed harness may not keep up with an improving policy</h2>
+      <p class="prose">The <strong>harness</strong> governs how the manager interacts with memory, what feedback it receives, and how that feedback updates the policy. It covers how memory is built and read as well as how learning is organized.</p>
+      <p class="prose">As the policy improves, its remaining limitations and learning needs change. A harness designed in advance keeps organizing interaction, feedback, and optimization according to its original design, which can limit further improvement.</p>
+      <p class="prose">MemRSI evolves the <mark class="b">policy and the harness together</mark>. The current manager reflects on its successes and failures, proposes a harness revision, and continues learning under it. The revised policy–harness pair is retained when validation improves.</p>
+    </div>
+    <button class="figbtn" data-fig="assets/fig1-fixed-vs-memrsi.webp" data-cap="Fixed-harness RL versus MemRSI. Left: the harness stays fixed while the policy improves. Right: MemRSI uses the manager's successes and failures to revise the harness, continues learning, and keeps the revised policy–harness pair when validation improves.">
+      <img src="assets/fig1-fixed-vs-memrsi.webp" alt="Left panel: fixed-harness RL, where rules, schema, credit and rewards, and the rollout unit are set once and only the policy updates. Right panel: MemRSI, where the manager reflects, proposes a harness revision, and evolves, with policy and harness co-evolving across rounds." width="1777" height="785">
+      <span class="hint">Figure 1 of the paper. Select to enlarge.</span>
+    </button>
+  </div>
+</section>
+
+<section id="environment">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Memory Environment</h2>
+      <p class="prose">The manager reads each session and writes one transaction of ADD, UPDATE, DELETE, and NOOP operations into a persistent Memory Bank. The bank separates what is true now, what changed and when, and what was observed. A frozen answer agent later answers questions from the bank, and answer quality is the feedback.</p>
+    </div>
+
+    <div class="card bank">
+      <div class="bank-top">
+        <div class="sess" id="sess" role="group" aria-label="Sessions"></div>
+        <div class="ctrl">
+          <button class="btn small" id="bank-prev">Back</button>
+          <button class="btn small primary" id="bank-play">Play</button>
+          <button class="btn small" id="bank-next">Next</button>
+        </div>
+      </div>
+      <div class="bank-now" aria-live="polite">
+        <div><b>Incoming session</b><span id="bank-session"></span></div>
+        <div><b>Operation written by the manager</b><span id="bank-op"></span></div>
+      </div>
+      <div class="layers">
+        <div class="layer state"><h4>State</h4><div class="gloss">what is true now</div><ul id="l-state"></ul></div>
+        <div class="layer history"><h4>History</h4><div class="gloss">what changed, when</div><ul id="l-history"></ul></div>
+        <div class="layer records"><h4>Records</h4><div class="gloss">what was observed</div><ul id="l-records"></ul></div>
+      </div>
+      <p class="figcap">Illustration based on the example in Figure 2 of the paper. <button class="btn small" style="margin-left:6px" data-fig="assets/fig2-memory-environment.webp" data-cap="Memory Environment. The manager writes one transaction per session to the Memory Bank, forming a write trajectory. SC-GRPO compares transactions sampled for the same session from a shared memory state, each scored by the answer reward, the optional image reward, and the format term.">View Figure 2</button></p>
+    </div>
+
+    <div class="duo" style="margin-top:28px;gap:32px">
+      <div class="stack">
+        <h3>Provenance links outcomes to memory decisions</h3>
+        <p class="prose">Every entry keeps links to its source evidence and to the operations that produced it. An answer can be traced back to the entries the reader saw, the operations that wrote them, and the observations they came from.</p>
+        <div class="trace">
+          <span class="n">answer</span><i>→</i><span class="n">entries the reader saw</span><i>→</i><span class="n">operations</span><i>→</i><span class="n">source observations</span>
+        </div>
+      </div>
+      <div class="stack">
+        <h3>Memory Policy Learning</h3>
+        <p class="prose">SFT establishes valid transactions. State-Conditioned GRPO (SC-GRPO) then compares transactions sampled for the same session from a shared memory state, each scored on the questions assigned to that session.</p>
+        <div><span class="formula">R<sub>j</sub> = R<sub>QA,j</sub> − R<sub>fmt,j</sub> + λ<sub>img</sub> R<sub>img,j</sub></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="evolution">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Recursive Policy–Harness Evolution</h2>
+      <p class="prose">After SC-GRPO saturates under the initial harness, the pair (θ, H) is evolved together. The harness has three components, and each is a possible revision target. Which components are worth revising is left to the recursive process.</p>
+    </div>
+    <div class="comps">
+      <div class="comp mem"><b>H<sup>mem</sup> Memory environment</b>How the bank is constructed and how records are retrieved.</div>
+      <div class="comp sig"><b>H<sup>sig</sup> Learning signals</b>What feedback is measured: which outcomes are scored and how they become rewards.</div>
+      <div class="comp opt"><b>H<sup>opt</sup> Optimization setup</b>How feedback enters the policy update: how rewards become advantages and how the update is regularized.</div>
+    </div>
+
+    <div class="card loop">
+      <div class="steps" id="steps" role="tablist" aria-label="Steps of one evolution round"></div>
+      <div class="step-body">
+        <p id="step-text" role="tabpanel" aria-live="polite"></p>
+        <div class="ctrl">
+          <button class="btn small primary" id="loop-play">Play round</button>
+          <button class="btn small" data-fig="assets/fig3-overview.webp" data-cap="Overview of MemRSI. (A) The manager builds source-linked memory for future answering. (B) Outcomes are traced to operations and evidence. The manager diagnoses them, proposes a harness revision, and keeps it if validation improves. Step 3 lists the revisable components: memory environment, learning signals, and optimization setup.">View Figure 3</button>
+        </div>
+      </div>
+      <p class="loopback">↺ The retained pair (θ<sub>k+1</sub>, H<sub>k+1</sub>) starts the next round, with the retained manager as the proposer.</p>
+    </div>
+
+    <div class="stack" style="margin-top:36px">
+      <h3>The search of the 9B manager</h3>
+      <p class="prose">Each node is one proposed revision, placed at its Mem-Gallery judge score after training. A dashed line connects each attempt to the pair it started from. Four revisions were retained (E<sub>1</sub> to E<sub>4</sub>), all to the learning signals or the optimization setup. Select a node for details.</p>
+    </div>
+    <div class="explorer" style="margin-top:14px">
+      <div class="card panel">
+        <div class="svgbox" id="tree"></div>
+        <div class="legend">
+          <span><i class="sw dot" style="background:var(--mint)"></i><span class="h">H<sup>sig</sup></span></span>
+          <span><i class="sw dot" style="background:var(--blue)"></i><span class="h">H<sup>opt</sup></span></span>
+          <span><i class="sw dot" style="background:var(--lilac)"></i><span class="h">H<sup>sig</sup>&nbsp;+&nbsp;H<sup>opt</sup></span></span>
+          <span><b>E</b>: retained revision, filled</span>
+          <span><b>A</b>: attempt not retained, hollow (numbered as in Table 7)</span>
+          <span><i class="sw dot" style="background:#fff;border-style:dashed"></i>dashed: ended before scoring</span>
+        </div>
+      </div>
+      <div class="card detail" id="detail" aria-live="polite"></div>
+    </div>
+
+    <div class="stack" style="margin-top:36px">
+      <h3>Revision versus additional training</h3>
+      <p class="prose">Two controls give the policy the same extra training without recursive revision. Matched continuation keeps training E<sub>0</sub> under the initial harness. The second control retrains from SFT with the final evolved harness fixed.</p>
+    </div>
+    <div class="duo" style="margin-top:14px">
+      <div class="card panel"><div class="chart-title">9B manager</div><div class="svgbox" id="evo9"></div></div>
+      <div class="card panel"><div class="chart-title">27B manager</div><div class="svgbox" id="evo27"></div></div>
+    </div>
+    <ul class="takeaways">
+      <li><b>Matched continuation ends below E<sub>0</sub></b> for both managers: further training under the initial harness brings no additional gain.</li>
+      <li><b>The evolved harness, fixed from the start, does not reach E<sub>4</sub>.</b> Training from SFT under it is unstable.</li>
+      <li><b>The 27B manager's own revisions end highest</b> (89.8), above GPT-proposed revisions (89.3) and the 9B revision sequence (89.0).</li>
+      <li><b>The same banks also improve under the 27B answer agent</b>, often by more. For the 27B manager the gain over MemRSI-Env doubles.</li>
+    </ul>
+    <details>
+      <summary>Show values</summary>
+      <div class="tablebox" id="evo-table"></div>
+    </details>
+  </div>
+</section>
+
+<section id="results">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Results on eight evaluation settings against eleven memory baselines</h2>
+      <p class="prose">Controlled methods share the same frozen Qwen3.5-9B answer agent, and every answer is graded by a frozen Llama-3.3 judge under a five-level rubric. GPT-5.6 Luna and Claude Sonnet 5 write and answer with their own models and are reported as frontier references.</p>
+    </div>
+
+    <div class="card panel">
+      <h3 style="margin-bottom:12px">Memory quality on the three main benchmarks</h3>
+      <div class="bar">
+        <div class="seg" id="lb-bench" role="group" aria-label="Benchmark"></div>
+        <label class="field" for="lb-metric">Question family <select id="lb-metric"></select></label>
+        <button class="btn small" id="lb-reset">Reset</button>
+      </div>
+      <div class="chips" id="lb-groups" role="group" aria-label="Method groups" style="margin-bottom:12px"></div>
+      <div class="hb" id="lb-chart"></div>
+      <div class="legend">
+        <span><i class="sw" style="background:var(--blue)"></i>MemRSI</span>
+        <span><i class="sw" style="background:var(--blue-soft)"></i>MemRSI-Env, MemRSI-Warmup</span>
+        <span><i class="sw" style="background:var(--gray)"></i>controlled baselines</span>
+        <span><i class="sw hatch"></i>frontier references</span>
+      </div>
+      <p class="axisnote" id="lb-note"></p>
+      <details>
+        <summary>Show the full table</summary>
+        <div class="tablebox" id="lb-table"></div>
+      </details>
+    </div>
+
+    <div class="card panel" style="margin-top:20px">
+      <h3 style="margin-bottom:4px">Cross-dataset transfer of one Mem-Gallery-trained policy</h3>
+      <p class="prose" style="font-size:.9rem;margin-bottom:12px">The policy is reused without target training or checkpoint selection.</p>
+      <div class="bar">
+        <div class="seg" id="tr-sort" role="group" aria-label="Sort"></div>
+        <div class="chips" id="tr-show" role="group" aria-label="Markers"></div>
+      </div>
+      <div class="db" id="tr-chart"></div>
+      <div class="legend">
+        <span><i class="sw dot" style="background:#fff"></i>MemRSI-Env</span>
+        <span><i class="sw dot" style="background:var(--blue)"></i>MemRSI</span>
+        <span><i class="sw dot" style="background:var(--peach);width:9px;height:9px"></i>SC-GRPO (E₀)</span>
+        <span><i class="sw" style="background:var(--gray);width:9px;height:9px;transform:rotate(45deg);border-radius:2px"></i>UniversalRAG</span>
+        <span><i class="sw" style="background:var(--lilac);width:9px;height:9px;transform:rotate(45deg);border-radius:2px"></i>NGM</span>
+      </div>
+      <p class="axisnote">Gain of MemRSI over the matched MemRSI-Env manager, in points. *PersonaMem reports normalized MCQ exact match; the other settings report the judge score.</p>
+    </div>
+
+    <div class="duo" style="margin-top:20px">
+      <div class="card panel">
+        <h3 style="margin-bottom:4px">Manager generalization</h3>
+        <p class="prose" style="font-size:.9rem;margin-bottom:10px">Env and trained managers, each trained on the evaluated benchmark and read by the Qwen3.5-9B answer agent.</p>
+        <div class="seg" id="mg-bench" role="group" aria-label="Benchmark" style="margin-bottom:8px"></div>
+        <div class="db" id="mg-chart" style="--lab:112px"></div>
+        <p class="axisnote">Hollow: Env manager. Filled: trained manager. Judge score (%).</p>
+      </div>
+      <div class="card panel">
+        <h3 style="margin-bottom:4px">Answer-agent generalization</h3>
+        <p class="prose" style="font-size:.9rem;margin-bottom:10px">Four answer agents read the same evolved 9B bank or the matching Env bank on Mem-Gallery.</p>
+        <div class="db" id="aa-chart" style="--lab:124px"></div>
+        <p class="axisnote">Hollow: Env bank. Filled: MemRSI bank. Judge score (%).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="analysis">
+  <div class="wrap">
+    <div class="sec-head"><h2>Further analysis</h2></div>
+    <div class="duo">
+      <div class="card find">
+        <h3>Useful revisions refine credit. Memory-harness revisions disrupt learning.</h3>
+        <div class="mini-h">Retained revisions: judge gain over parent (pts)</div>
+        <div class="hb" id="f-rev-a" style="--lab:176px"></div>
+        <div class="mini-h">Memory-harness searches: judge change after training (pts)</div>
+        <div class="hb" id="f-rev-b" style="--lab:176px"></div>
+        <p>All four retained revisions modify H<sup>sig</sup> or H<sup>opt</sup>, and each refines the credit structure of its parent. Because the manager's own revisions stayed on the learning side, the same recursive process was also run restricted to H<sup>mem</sup>, to see what revising how memory is built and read would bring. Memory Build changes the bank structure, and Memory Read changes only reward-time retrieval. Both lowered the score after training.</p>
+      </div>
+      <div class="card find">
+        <h3>Each component contributes</h3>
+        <div class="db" id="f-ladder" style="--lab:190px"></div>
+        <p>Component ablation on Mem-Gallery with the 9B manager and answer agent. The structured bank alone raises free-form notes from 78.2 to 83.8. On top of the saturated SC-GRPO policy, recursive evolution adds 2.4 points.</p>
+      </div>
+      <div class="card find">
+        <h3>The learned bank is smaller on average and answers better</h3>
+        <div class="mini-h">Median token reduction from UniversalRAG</div>
+        <div class="hb" id="f-tokens" style="--lab:110px"></div>
+        <div class="mini-h">Judge relative to UniversalRAG (100% = equal)</div>
+        <div class="hb" id="f-rel" style="--lab:110px"></div>
+        <p>The learned bank uses fewer tokens in twelve of fourteen histories. MemEye is the exception in size: its questions depend on fine-grained visual evidence, from scene-level down to pixel-level details (<a href="https://arxiv.org/abs/2605.15128">Guo et al., 2026</a>), which calls for keeping more visual detail in the bank. The relative judge there stays about 10% higher.</p>
+      </div>
+      <div class="card find">
+        <h3>Sparse memories score well on questions that call for declining</h3>
+        <div class="db" id="f-fifo" style="--lab:176px"></div>
+        <p>FIFO answers almost no direct LoCoMo question yet has the best open–robustness score. A memory that keeps little gives the answer agent little to work with, and on these questions declining is correct. Answer refusal is the Mem-Gallery category where MemRSI drops most relative to MemRSI-Env (90.5 to 86.9).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cite">
+  <div class="wrap">
+    <div class="sec-head"><h2>Cite</h2></div>
+    <div class="card bib">
+      <button class="btn small" id="copy-bib">Copy BibTeX</button>
+      <pre id="bibtex">@article{liu2026memrsi,
+  title   = {MemRSI: Learning Self-Improving Memory Agents via Recursive Policy--Harness Evolution},
+  author  = {Liu, Litong and Wei, Tianxin and Bei, Yuanchen and Cheng, Sikai and Ning, Xuying and Li, Zihao and Liu, Zhining and Zou, Jiaru and Wang, Haonan and Yue, Zhenrui and Fu, Dongqi and Sun, Jianhui and Ma, Haixu and Zhang, Yao and Wang, Qifei and Li, Ruiyi and Li, Serena and Fan, Xiangjun and Peng, Bo and Li, Weiwei and Zhang, Lizhu},
+  journal = {arXiv preprint arXiv:2611.36706},
+  year    = {2026}
+}</pre>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Correspondence: Litong Liu (lliu607@gatech.edu), Tianxin Wei (tianxinwei@meta.com)</span>
+    <a href="#top">Back to top</a>
+  </div>
+</footer>
+
+<div id="tip" hidden></div>
+<dialog id="lightbox" aria-label="Figure">
+  <img id="lb-img" alt="">
+  <div class="row"><p id="lb-cap"></p><button class="btn small" id="lb-close">Close</button></div>
+</dialog>
+
+<script>
+/* Set the repository URL here to show the Code button. */
+const LINKS = { code: "" };
+
+const C = {ink:"#252A3D",ink2:"#4C5369",ink3:"#7C8399",blue:"#4C7EF3",blueSoft:"#D9E5FF",gray:"#A3ABBD",peach:"#F2A25C",mint:"#3FB68B",lilac:"#9D7CF0",rose:"#EC7193",mist:"#D9DDE8",line:"#E3E6F0"};
+const HATCH = "repeating-linear-gradient(45deg,#fff 0 3px,#A3ABBD 3px 5px)";
+const $ = (s, r=document) => r.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const f1 = v => v.toFixed(1);
+const sgn = (v, d=1) => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(d);
+
+/* ---------- hero ---------- */
+const AUTHORS = [["Litong Liu","*2"],["Tianxin Wei","*†1"],["Yuanchen Bei","3"],["Sikai Cheng","2"],["Xuying Ning","3"],["Zihao Li","3"],["Zhining Liu","3"],["Jiaru Zou","4"],["Haonan Wang","5"],["Zhenrui Yue","3"],["Dongqi Fu","1"],["Jianhui Sun","1"],["Haixu Ma","1"],["Yao Zhang","1"],["Qifei Wang","1"],["Ruiyi Li","1"],["Serena Li","1"],["Xiangjun Fan","1"],["Bo Peng","1"],["Weiwei Li","1"],["Lizhu Zhang","1"]];
+$("#authors").innerHTML = AUTHORS.map(([n,s]) => `<span class="a">${n}<sup>${s}</sup></span>`).join(", ");
+if (LINKS.code) { $("#link-code").href = LINKS.code; $("#link-code").hidden = false; }
+
+/* ---------- tooltip ---------- */
+const tip = $("#tip");
+function placeTip(x, y){
+  const r = tip.getBoundingClientRect();
+  let l = x + 14, t = y + 14;
+  if (l + r.width > innerWidth - 8) l = x - r.width - 14;
+  if (t + r.height > innerHeight - 8) t = y - r.height - 14;
+  tip.style.left = Math.max(8,l) + "px"; tip.style.top = Math.max(8,t) + "px";
+}
+document.addEventListener("pointermove", e => {
+  const t = e.target.closest && e.target.closest("[data-tip]");
+  if (!t) { tip.hidden = true; return; }
+  tip.innerHTML = t.dataset.tip; tip.hidden = false; placeTip(e.clientX, e.clientY);
+});
+document.addEventListener("focusin", e => {
+  const t = e.target.closest && e.target.closest("[data-tip]");
+  if (!t) { tip.hidden = true; return; }
+  const r = t.getBoundingClientRect(); tip.innerHTML = t.dataset.tip; tip.hidden = false; placeTip(r.left + r.width/2, r.bottom);
+});
+document.addEventListener("scroll", () => { tip.hidden = true; }, {passive:true});
+
+/* ---------- lightbox ---------- */
+const lightbox = $("#lightbox");
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-fig]");
+  if (!b) return;
+  $("#lb-img").src = b.dataset.fig; $("#lb-img").alt = b.dataset.cap; $("#lb-cap").textContent = b.dataset.cap;
+  lightbox.showModal();
+});
+$("#lb-close").addEventListener("click", () => lightbox.close());
+lightbox.addEventListener("click", e => { if (e.target === lightbox) lightbox.close(); });
+
+/* ---------- chart helpers ---------- */
+function hbars(el, rows, {max=100, fmt=f1}={}){
+  el.innerHTML = rows.map(r => {
+    const w = Math.max(0, Math.min(1, Math.abs(r.v)/max));
+    return `<div class="hb-row${r.hl?" hl":""}" tabindex="0" data-tip="${esc(r.tip ?? `<b>${r.label}</b><br>${r.text ?? fmt(r.v)}`)}"><div class="hb-label">${r.label}</div><div class="hb-track"><div class="hb-bar" style="--w:${w.toFixed(4)};background:${r.hatch ? HATCH : r.color}"></div><span class="hb-val">${r.text ?? fmt(r.v)}</span></div></div>`;
+  }).join("");
+}
+function dumbbell(el, rows, {lo, hi, fromName="Env", toName="MemRSI", fromColor="#fff", noGain=false}){
+  const p = v => ((v-lo)/(hi-lo)*100).toFixed(2);
+  el.innerHTML = rows.map(r => {
+    const a = Math.min(r.from, r.to), b = Math.max(r.from, r.to);
+    const extras = (r.extra||[]).map(x => `<span class="db-pt sm ${x.shape==="dia"?"dia":""}" style="left:${p(x.v)}%;background:${x.color}"></span>`).join("");
+    const tipHtml = r.tip ?? `<b>${r.label}</b><br>${fromName}: ${f1(r.from)}<br>${toName}: ${f1(r.to)}`;
+    return `<div class="db-row" ${noGain?'style="grid-template-columns:minmax(92px,var(--lab,170px)) minmax(0,1fr)"':""} tabindex="0" data-tip="${esc(tipHtml)}"><div class="db-label">${r.label}</div>
+      <div class="db-track"><span class="db-seg" style="left:${p(a)}%;width:${(p(b)-p(a)).toFixed(2)}%"></span>${extras}
+      <span class="db-pt" style="left:${p(r.from)}%;background:${fromColor}"></span><span class="db-pt" style="left:${p(r.to)}%;background:${C.blue}"></span>
+      <span class="db-v" style="right:calc(${(100-p(a)).toFixed(2)}% + 2px);color:${a===r.from?C.ink3:C.ink}">${f1(a)}</span>
+      <span class="db-v" style="left:calc(${p(b)}% + 2px);color:${b===r.to?C.ink:C.ink3}">${f1(b)}</span></div>
+      ${noGain ? "" : `<div class="db-gain">${r.gainText ?? sgn(r.to-r.from)}</div>`}</div>`;
+  }).join("");
+}
+function dots(el, rows, {lo, hi, fmt=f1}){
+  const p = v => ((v-lo)/(hi-lo)*100).toFixed(2);
+  el.innerHTML = rows.map(r => `<div class="db-row" style="grid-template-columns:minmax(92px,var(--lab,170px)) minmax(0,1fr)" tabindex="0" data-tip="${esc(`<b>${r.label}</b><br>${fmt(r.v)}`)}"><div class="db-label"${r.hl?' style="color:var(--ink);font-weight:700"':""}>${r.label}</div>
+    <div class="db-track flat" style="margin:0 46px 0 6px"><span class="db-seg" style="left:0;width:${p(r.v)}%;background:${C.line};height:3px;margin-top:-1.5px"></span><span class="db-pt" style="left:${p(r.v)}%;background:${r.color}"></span><span class="db-v" style="left:calc(${p(r.v)}% + 11px)">${fmt(r.v)}</span></div></div>`).join("")
+    + `<div class="axisnote" style="margin-top:2px">Judge score (%), axis from ${lo} to ${hi}</div>`;
+}
+const catLabel = c => c==="Env" ? "Env" : `${c[0]}<tspan dy="3" font-size="9">${c.slice(1)}</tspan><tspan dy="-3"> </tspan>`;
+function lineChart(el, {cats, series, hlines=[], ymin, ymax, ticks, w=560, h=300}){
+  const L=38, T=14, B=32, R=190, pw=w-L-R, ph=h-T-B;
+  const x = i => L + 16 + i*(pw-32)/(cats.length-1), y = v => T + ph - (v-ymin)/(ymax-ymin)*ph;
+  let s = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Judge score by evolution stage" style="min-width:430px">`;
+  ticks.forEach(t => { s += `<line x1="${L}" x2="${w-R}" y1="${y(t)}" y2="${y(t)}" stroke="${C.line}"/><text x="${L-8}" y="${y(t)+4}" text-anchor="end" font-size="11" fill="${C.ink3}">${t}</text>`; });
+  s += `<line x1="${L}" x2="${w-R}" y1="${T+ph}" y2="${T+ph}" stroke="${C.ink}" stroke-width="1.25"/>`;
+  cats.forEach((c,i) => { s += `<text x="${x(i)}" y="${h-10}" text-anchor="middle" font-size="12" font-weight="700" fill="${C.ink}">${catLabel(c)}</text>`; });
+  const labels = [];
+  hlines.forEach(hl => {
+    s += `<line x1="${x(1)}" x2="${w-R}" y1="${y(hl.v)}" y2="${y(hl.v)}" stroke="${hl.color}" stroke-width="2.25" stroke-dasharray="${hl.dash||"7 5"}"/>`;
+    labels.push({y:y(hl.v), text:hl.label, color:hl.color, dash:hl.dash||"7 5"});
+  });
+  series.forEach(se => {
+    const pts = se.pts.map((v,i) => v==null?null:[x(i),y(v)]).filter(Boolean), str = pts.map(p=>p.join(",")).join(" ");
+    s += `<polyline points="${str}" fill="none" stroke="${C.ink}" stroke-width="4.25" stroke-linejoin="round" stroke-linecap="round"/><polyline points="${str}" fill="none" stroke="${se.color}" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round"/>`;
+    pts.forEach(p => { s += se.shape==="dia" ? `<rect x="${p[0]-4}" y="${p[1]-4}" width="8" height="8" transform="rotate(45 ${p[0]} ${p[1]})" fill="${se.color}" stroke="${C.ink}" stroke-width="1.25"/>` : se.shape==="sq" ? `<rect x="${p[0]-4}" y="${p[1]-4}" width="8" height="8" rx="1.5" fill="${se.color}" stroke="${C.ink}" stroke-width="1.25"/>` : `<circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="${se.color}" stroke="${C.ink}" stroke-width="1.25"/>`; });
+    labels.push({y:y([...se.pts].reverse().find(v => v!=null)), text:se.short||se.name, color:se.color});
+  });
+  labels.sort((a,b) => a.y-b.y);
+  let prev = -99;
+  labels.forEach(lb => {
+    const ly = Math.max(lb.y, prev+15); prev = ly;
+    s += `<line x1="${w-R+4}" y1="${lb.y}" x2="${w-R+14}" y2="${ly}" stroke="${C.gray}"/><line x1="${w-R+14}" x2="${w-R+28}" y1="${ly}" y2="${ly}" stroke="${lb.color}" stroke-width="3" ${lb.dash?`stroke-dasharray="${lb.dash}"`:""}/><text x="${w-R+33}" y="${ly+4}" font-size="12" font-weight="700" fill="${C.ink}">${lb.text}</text>`;
+  });
+  cats.forEach((c,i) => {
+    const rows = series.filter(se => se.pts[i]!=null).map(se => `${se.name}: ${se.pts[i].toFixed(2)}`).join("<br>");
+    const bw = (pw-32)/(cats.length-1);
+    s += `<rect x="${x(i)-bw/2}" y="${T}" width="${bw}" height="${ph}" fill="transparent" tabindex="0" data-tip="${esc(`<b>${c}</b><br>${rows}`)}"/>`;
+  });
+  el.innerHTML = s + "</svg>";
+}
+
+/* ---------- hero chart (Fig. 6a, 9B answer agent) ---------- */
+const E9 = [83.80,85.62,85.92,86.97,87.21,88.03];
+(function(){
+  const w=540,h=340,L=38,T=28,B=54,R=20,pw=w-L-R,ph=h-T-B,ymin=83,ymax=88.7;
+  const x = i => L+34+i*(pw-68)/5, y = v => T+ph-(v-ymin)/(ymax-ymin)*ph;
+  const cats=["Env","E0","E1","E2","E3","E4"];
+  let s = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Judge score rises from 83.8 at Env to 85.6 at E0 and 88.0 at E4. Matched continuation ends at 84.4." style="min-width:400px">`;
+  s += `<rect x="${x(1)}" y="${T}" width="${x(5)-x(1)+22}" height="${ph}" rx="10" fill="#EEF3FF"/>`;
+  s += `<text x="${(L+x(1))/2+4}" y="${T+16}" text-anchor="middle" font-size="11" font-weight="700" fill="${C.ink3}">initial harness</text><text x="${(x(1)+x(5)+22)/2}" y="${T+16}" text-anchor="middle" font-size="11" font-weight="700" fill="#2D5BD0">harness revised by the manager</text>`;
+  [84,85,86,87,88].forEach(t => { s += `<line x1="${L}" x2="${w-R}" y1="${y(t)}" y2="${y(t)}" stroke="${C.line}"/><text x="${L-7}" y="${y(t)+4}" text-anchor="end" font-size="11" fill="${C.ink3}">${t}</text>`; });
+  s += `<line x1="${L}" x2="${w-R}" y1="${T+ph}" y2="${T+ph}" stroke="${C.ink}" stroke-width="1.25"/>`;
+  s += `<line x1="${x(1)}" y1="${y(85.62)}" x2="${x(5)}" y2="${y(84.36)}" stroke="${C.rose}" stroke-width="2.5" stroke-dasharray="7 5"/><circle cx="${x(5)}" cy="${y(84.36)}" r="4.5" fill="${C.rose}" stroke="${C.ink}" stroke-width="1.25"/>`;
+  s += `<text x="${x(5)+8}" y="${y(84.36)+21}" text-anchor="end" font-size="11" font-weight="700" fill="${C.ink}">matched continuation: 84.4</text>`;
+  const pts = E9.map((v,i) => `${x(i)},${y(v)}`).join(" ");
+  s += `<polyline points="${pts}" fill="none" stroke="${C.ink}" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round" class="draw" style="--len:900"/><polyline points="${pts}" fill="none" stroke="${C.blue}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" class="draw" style="--len:900"/>`;
+  E9.forEach((v,i) => {
+    s += `<g class="pop" style="animation-delay:${0.22*i}s" tabindex="0" data-tip="${esc(`<b>${cats[i]}</b><br>${v.toFixed(2)}`)}"><circle cx="${x(i)}" cy="${y(v)}" r="${i>1?7:6}" fill="${i>1?C.blue:"#fff"}" stroke="${C.ink}" stroke-width="1.5"/><text x="${x(i)}" y="${i===0 ? y(v)+23 : y(v)-14}" text-anchor="middle" font-size="13" font-weight="700" fill="${C.ink}">${v.toFixed(1)}</text></g>`;
+    s += `<text x="${x(i)}" y="${T+ph+19}" text-anchor="middle" font-size="12.5" font-weight="700" fill="${C.ink}">${catLabel(cats[i])}</text>`;
+  });
+  s += `<text x="${x(0)}" y="${T+ph+35}" text-anchor="middle" font-size="10" fill="${C.ink3}">MemRSI-Env</text><text x="${x(1)}" y="${T+ph+35}" text-anchor="middle" font-size="10" fill="${C.ink3}">SC-GRPO</text><text x="${(x(2)+x(5))/2}" y="${T+ph+35}" text-anchor="middle" font-size="10" fill="${C.ink3}">retained revisions</text>`;
+  $("#hero-chart").innerHTML = s + "</svg>";
+})();
+
+/* ---------- memory bank stepper (example of Fig. 2) ---------- */
+const BANK = [
+  {t:"t = 1", op:"ADD", session:"The user shares a photo of a Toyota RAV4.", write:"candidate: RAV4, with photo and caption",
+   state:[["candidate: Toyota RAV4","new"]], history:[["initially considered RAV4","new"]], records:[["05-01 saw Toyota RAV4","new"]]},
+  {t:"t = 2", op:"UPDATE", session:"After a test drive, the RAV4 feels too noisy.", write:"RAV4 → too noisy",
+   state:[["candidate: Toyota RAV4","old"],["RAV4 ruled out (noisy)","new"]], history:[["initially considered RAV4",""]], records:[["05-01 saw Toyota RAV4",""],["05-15 test drive, felt noisy","new"]]},
+  {t:"t = 3", op:"NOOP", session:"A session with nothing worth writing.", write:"nothing worth writing",
+   state:[["RAV4 ruled out (noisy)",""]], history:[["initially considered RAV4",""]], records:[["05-01 saw Toyota RAV4",""],["05-15 test drive, felt noisy",""]]},
+  {t:"t = 4", op:"ADD", session:"The user mentions two alternatives.", write:"alternatives: CR-V, Tucson",
+   state:[["RAV4 ruled out (noisy)",""],["alternatives: CR-V, Tucson","new"]], history:[["initially considered RAV4",""]], records:[["05-01 saw Toyota RAV4",""],["05-15 test drive, felt noisy",""]]},
+  {t:"t = T", op:"UPDATE", session:"The user chooses the Honda CR-V.", write:"current choice: Honda CR-V",
+   state:[["alternatives: CR-V, Tucson","old"],["current choice: Honda CR-V","new"],["RAV4 ruled out (noisy)",""]], history:[["initially considered RAV4",""],["switched to CR-V after test drive","new"]], records:[["05-01 saw Toyota RAV4",""],["05-15 test drive, felt noisy",""]]}
+];
+let bankI = BANK.length-1, bankTimer = null;
+function renderBank(){
+  const b = BANK[bankI];
+  $("#sess").innerHTML = BANK.map((s,i) => `<button data-i="${i}" class="${i<bankI?"done":""}" aria-current="${i===bankI}"><span>${s.t}</span><span class="op ${s.op}">${s.op}</span></button>`).join("");
+  $("#bank-session").textContent = b.session;
+  $("#bank-op").innerHTML = `<span class="op ${b.op}">${b.op}</span> ${esc(b.write)}`;
+  for (const k of ["state","history","records"])
+    $("#l-"+k).innerHTML = b[k].length ? b[k].map(([txt,c]) => `<li class="${c}">${esc(txt)}</li>`).join("") : `<li class="empty">empty</li>`;
+}
+function bankStop(){ clearInterval(bankTimer); bankTimer = null; $("#bank-play").textContent = "Play"; }
+$("#sess").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; bankStop(); bankI = +b.dataset.i; renderBank(); });
+$("#bank-prev").addEventListener("click", () => { bankStop(); bankI = Math.max(0,bankI-1); renderBank(); });
+$("#bank-next").addEventListener("click", () => { bankStop(); bankI = Math.min(BANK.length-1,bankI+1); renderBank(); });
+$("#bank-play").addEventListener("click", () => {
+  if (bankTimer) return bankStop();
+  bankI = 0; renderBank(); $("#bank-play").textContent = "Pause";
+  bankTimer = setInterval(() => { if (bankI >= BANK.length-1) return bankStop(); bankI++; renderBank(); }, 1700);
+});
+renderBank();
+
+/* ---------- loop stepper (Fig. 3B) ---------- */
+const STEPS = [
+  ["Trace","Outcomes are logged with the entries the reader saw, the operations that wrote them, and their source evidence."],
+  ["Diagnose","The current manager reads a report on its own memory experience: training statistics and traces of its decisions. The report points to the current learning bottlenecks and to the harness component worth revising."],
+  ["Revise harness","The manager proposes one executable revision, stating its target weakness, the changed component, and the expected learning effect. Each revision is verified before policy learning."],
+  ["Continue learning","The policy learns under the revised harness H′ for a fixed budget of updates, which gives a candidate policy θ′."],
+  ["Validate","Under a fixed protocol, the pair (θ′, H′) is retained if the validation score improves. Otherwise the previous pair (θ<sub>k</sub>, H<sub>k</sub>) is kept, and the next proposal starts from it."]
+];
+let stepI = 0, loopTimer = null;
+function renderSteps(){
+  $("#steps").innerHTML = STEPS.map((s,i) => `<button role="tab" data-i="${i}" aria-selected="${i===stepI}"><span class="k">${i+1}</span><span class="t">${s[0]}</span></button>`).join("");
+  $("#step-text").innerHTML = STEPS[stepI][1];
+}
+function loopStop(){ clearInterval(loopTimer); loopTimer = null; $("#loop-play").textContent = "Play round"; }
+$("#steps").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; loopStop(); stepI = +b.dataset.i; renderSteps(); });
+$("#loop-play").addEventListener("click", () => {
+  if (loopTimer) return loopStop();
+  stepI = 0; renderSteps(); $("#loop-play").textContent = "Pause";
+  loopTimer = setInterval(() => { if (stepI >= STEPS.length-1) return loopStop(); stepI++; renderSteps(); }, 2600);
+});
+renderSteps();
+
+/* ---------- revision search (Table 7, Fig. 7) ---------- */
+const COMP = {sig:["H<sup>sig</sup>",C.mint,"sig"], opt:["H<sup>opt</sup>",C.blue,"opt"], both:["H<sup>sig</sup> + H<sup>opt</sup>",C.lilac,"both"], mem:["H<sup>mem</sup>",C.rose,"mem"], none:["",C.mist,"na"]};
+const ATT = [
+  {id:"E0",parent:null,comp:"none",rev:"SC-GRPO",judge:85.62,dec:"Start",kept:true,why:"The SC-GRPO policy trained to saturation under the initial harness. Recursive evolution starts from this pair."},
+  {id:"A1",parent:"E0",comp:"both",rev:"Provenance-filtered action deletion with group centering",judge:null,dec:"Stopped at 2/10",why:"Stopped during training."},
+  {id:"E1",parent:"E0",comp:"both",rev:"Leave-one-action-out replay and action-level credit",judge:85.92,d:0.30,dec:"Retained",kept:true,short:"Per-operation credit",why:"Replaces the session-level reward, shared by all operations, with per-operation credit measured by replaying the transaction without each operation."},
+  {id:"A2",parent:"E0",comp:"opt",rev:"Independent fixed five-turn chunks",judge:84.15,d:-1.47,dec:"Not retained"},
+  {id:"A3",parent:"E1",comp:"opt",rev:"Stateful fixed five-turn chunks",judge:84.86,d:-1.06,dec:"Not retained"},
+  {id:"E2",parent:"E1",comp:"sig",rev:"Measure action contributions at the final bank",judge:86.97,d:1.05,dec:"Retained",kept:true,short:"Final-bank feedback",why:"Measures credit on the final bank instead of right after the session. A write's value often shows only later, for example when a subsequent update overwrites what an earlier question needed. This revision gives the largest gain."},
+  {id:"A4",parent:"E2",comp:"sig",rev:"Select replay counterfactuals by operation type",judge:85.33,d:-1.64,dec:"Not retained"},
+  {id:"E3",parent:"E2",comp:"opt",rev:"Group credit at state-changing operations",judge:87.21,d:0.24,dec:"Retained",kept:true,short:"State-change grouping",why:"Groups credit around the operations that change memory state."},
+  {id:"A5",parent:"E3",comp:"opt",rev:"Weight segment credit by action density",judge:83.57,d:-3.64,dec:"Not retained"},
+  {id:"A6",parent:"E3",comp:"opt",rev:"Shrink credit by confidence",judge:86.74,d:-0.47,dec:"Not retained"},
+  {id:"E4",parent:"E3",comp:"opt",rev:"Restrict variance control to supported actions",judge:88.03,d:0.82,dec:"Retained",kept:true,short:"Support-only variance",why:"Restricts variance control to operations whose credit is actually measured. E4 is the final MemRSI policy."},
+  {id:"A7",parent:"E4",comp:"both",rev:"Measure per-QA sign and coherence to route credit",judge:85.09,d:-2.94,dec:"Not retained"},
+  {id:"A8",parent:"E4",comp:"sig",rev:"Estimate joint contributions of actions by coalition",judge:null,dec:"Inactive",why:"Ended at the activation check before the first update."},
+  {id:"A9",parent:"E4",comp:"both",rev:"Score ordered-prefix deletions and assign path credit",judge:85.74,d:-2.29,dec:"Not retained",why:"Below E4 on all three benchmarks in the transfer check (MemEye 68.59, LoCoMo 71.59)."},
+  {id:"A10",parent:"E4",comp:"opt",rev:"Route credit by state-transition trunk and branch",judge:87.21,d:-0.82,dec:"Not retained",why:"Falls short of E4 on Mem-Gallery and is not retained, but it scores highest on MemEye (70.70). Selection on one benchmark does not always pick the best revision for another."}
+];
+const MEM = [];
+const byId = Object.fromEntries([...ATT, ...MEM].map(a => [a.id,a]));
+let selAtt = "E2";
+const idLabel = id => `${id[0]}<tspan dy="3" font-size="9">${id.slice(1)}</tspan>`;
+const idHtml = id => `${id[0]}<sub>${id.slice(1)}</sub>`;
+function renderTree(){
+  const w=760,h=420,L=40,T=36,B=32,R=12,pw=w-L-R,ph=h-T-B,ymin=82.6,ymax=88.5;
+  const mainW = pw;
+  const ORDER = ATT.map(a => a.id);
+  const COL = ORDER.map((id,i) => i);
+  const x = i => L+24+COL[i]*(mainW-50)/COL[COL.length-1], y = v => T+ph-(v-ymin)/(ymax-ymin)*ph;
+    const pos = {}; ORDER.forEach((id,i) => { const a = byId[id]; pos[id] = [x(i), a.comp==="mem" ? y(85.62+a.d) : a.judge!=null ? y(a.judge) : T+ph-14]; });
+  let s = `<svg viewBox="0 0 ${w} ${h}" role="group" aria-label="Revision search of the 9B manager" style="min-width:540px">`;
+  [83,84,85,86,87,88].forEach(t => { s += `<line x1="${L}" x2="${w-R}" y1="${y(t)}" y2="${y(t)}" stroke="${C.line}"/><text x="${L-7}" y="${y(t)+4}" text-anchor="end" font-size="11.5" fill="${C.ink3}">${t}</text>`; });
+  s += `<line x1="${L}" x2="${w-R}" y1="${T+ph}" y2="${T+ph}" stroke="${C.ink}" stroke-width="1.25"/><text x="${w-R}" y="${h-9}" text-anchor="end" font-size="11.5" fill="${C.ink3}">attempts in search order →</text><text x="${L}" y="${h-9}" font-size="11.5" fill="${C.ink3}">Mem-Gallery judge score (%)</text>`;
+  ATT.filter(a => a.parent && !a.kept).forEach(a => { const p = pos[a.parent], c = pos[a.id]; s += `<line x1="${p[0]}" y1="${p[1]}" x2="${c[0]}" y2="${c[1]}" stroke="${C.gray}" stroke-width="1.25" stroke-dasharray="4 4"/>`; });
+  MEM.forEach(m => { const p = pos.E0, c = pos[m.id]; s += `<line x1="${p[0]}" y1="${p[1]}" x2="${c[0]}" y2="${c[1]}" stroke="${C.gray}" stroke-width="1.25" stroke-dasharray="4 4"/>`; });
+  const trunk = ATT.filter(a => a.kept).map(a => pos[a.id].join(",")).join(" ");
+  s += `<polyline points="${trunk}" fill="none" stroke="${C.ink}" stroke-width="5" stroke-linejoin="round"/><polyline points="${trunk}" fill="none" stroke="${C.blue}" stroke-width="2.75" stroke-linejoin="round"/>`;
+  const node = (a, label, sub, above, r) => {
+    const [cx,cy] = pos[a.id], col = COMP[a.comp][1], noScore = a.d==null && a.judge==null;
+    return `<g class="node${a.id===selAtt?" sel":""}" data-id="${a.id}" tabindex="0" role="button" aria-label="${a.name||a.id}: ${esc(a.rev)} ${a.dec}.">
+      <circle class="ring" cx="${cx}" cy="${cy}" r="${r+5}" fill="none" stroke="${C.ink}" stroke-width="1.5" stroke-dasharray="3 3"/>
+      <circle cx="${cx}" cy="${cy}" r="${r+9}" fill="transparent"/>
+      <circle cx="${cx}" cy="${cy}" r="${r}" fill="${a.kept ? (a.comp==="none"?"#fff":col) : "#fff"}" stroke="${a.kept ? C.ink : (noScore?C.gray:col)}" stroke-width="${a.kept?1.5:2.75}" ${noScore?'stroke-dasharray="3 2.5"':""}/>
+      ${noScore?`<text x="${cx}" y="${cy+3.5}" text-anchor="middle" font-size="10" font-weight="700" fill="${C.ink3}">×</text>`:""}
+      <text x="${cx}" y="${above ? cy-r-22 : cy+r+17}" text-anchor="middle" font-size="13.5" font-weight="700" fill="${C.ink}">${label}</text>
+      <text x="${cx}" y="${above ? cy-r-9 : cy+r+31}" text-anchor="middle" font-size="11.5" font-weight="${a.kept?700:500}" fill="${a.kept?C.ink:C.ink2}">${sub}</text></g>`;
+  };
+  ATT.forEach(a => {
+    const noScore = a.judge == null;
+    s += node(a, idLabel(a.id), a.kept ? a.judge.toFixed(1) : noScore ? "not scored" : sgn(a.d,2), a.kept || noScore || a.judge < 83.9, a.kept ? 9 : 6.5);
+  });
+  MEM.forEach(m => { s += node(m, idLabel(m.id), sgn(m.d,2), false, 6.5); });
+  $("#tree").innerHTML = s + "</svg>";
+}
+function renderDetail(){
+  const a = byId[selAtt], c = COMP[a.comp], isMem = a.comp==="mem";
+  const decCls = a.kept ? "ok" : (a.judge==null && !isMem) ? "na" : "no";
+  const title = isMem ? `${idHtml(a.id)} <span style="font-size:1.05rem;font-weight:700">${a.name}</span>` : `${idHtml(a.id)}${a.short?` <span style="font-size:1.05rem;font-weight:700">${a.short}</span>`:""}`;
+  const fallback = `Training under this revision scored below its parent. The pair was not retained, and the next proposal started from ${a.parent?idHtml(a.parent):""}.`;
+  $("#detail").innerHTML = `
+    <div class="chips"><span class="chip ${decCls}">${a.dec}</span>${c[0]?`<span class="chip ${c[2]}">${c[0]}</span>`:""}</div>
+    <div class="big">${title}</div>
+    <p style="font-weight:600;font-size:.95rem">${esc(a.rev)}</p>
+    <dl>
+      ${isMem ? `<dt>Parent</dt><dd>${idHtml("E0")}</dd><dt>Search</dt><dd>restricted to H<sup>mem</sup></dd>` : `<dt>Parent</dt><dd>${a.parent?idHtml(a.parent):"none"}</dd><dt>Judge score</dt><dd class="mono">${a.judge!=null?a.judge.toFixed(2):"not scored"}</dd>`}
+      ${a.d!=null?`<dt>${isMem?"Judge change after training":"Change over parent"}</dt><dd class="mono" style="color:${a.d>0?"var(--good)":"var(--bad)"}">${sgn(a.d,2)} pts</dd>`:""}
+    </dl>
+    <p style="font-size:.9rem;color:var(--ink-2)">${a.why ? esc(a.why) : fallback}</p>`;
+}
+function selectAtt(id){ selAtt = id; document.querySelectorAll("#tree .node").forEach(n => n.classList.toggle("sel", n.dataset.id===id)); renderDetail(); }
+renderTree(); renderDetail();
+$("#tree").addEventListener("click", e => { const n = e.target.closest(".node"); if (n) selectAtt(n.dataset.id); });
+$("#tree").addEventListener("keydown", e => { const n = e.target.closest(".node"); if (n && (e.key==="Enter"||e.key===" ")) { e.preventDefault(); selectAtt(n.dataset.id); } });
+$("#tree").addEventListener("pointerover", e => { const n = e.target.closest(".node"); if (n && e.pointerType==="mouse") selectAtt(n.dataset.id); });
+
+/* ---------- evolution curves (Fig. 6) ---------- */
+const CATS = ["Env","E0","E1","E2","E3","E4"];
+const EVO = {
+  m9:  {a9:E9, a27:[84.62,87.09,88.97,88.97,89.55,89.38], fixed:[83.80,86.33,null,82.69,null,85.68], cont:84.36},
+  m27: {a9:[87.03,86.91,86.91,88.09,88.09,88.09], a27:[87.62,88.67,88.85,89.79,89.79,89.79], cont:86.32, recipe:89.03, gpt:89.32}
+};
+lineChart($("#evo9"), {cats:CATS, ymin:82, ymax:90.4, ticks:[83,85,87,89], series:[
+  {name:"27B answer agent", color:C.peach, pts:EVO.m9.a27, shape:"sq"},
+  {name:"9B answer agent", color:C.blue, pts:EVO.m9.a9},
+  {name:"Fixed best-evolved harness", short:"Fixed evolved harness", color:C.mint, pts:EVO.m9.fixed, shape:"dia"}],
+  hlines:[{v:EVO.m9.cont, color:C.rose, label:"Matched continuation"}]});
+lineChart($("#evo27"), {cats:CATS, ymin:82, ymax:90.4, ticks:[83,85,87,89], series:[
+  {name:"27B answer agent", color:C.peach, pts:EVO.m27.a27, shape:"sq"},
+  {name:"9B answer agent", color:C.blue, pts:EVO.m27.a9}],
+  hlines:[{v:EVO.m27.cont, color:C.rose, label:"Matched continuation"},
+          {v:EVO.m27.gpt, color:C.gray, label:"GPT proposer", dash:"2 4"},
+          {v:EVO.m27.recipe, color:C.lilac, label:"9B recipe transfer", dash:"9 4 2 4"}]});
+$("#evo9").insertAdjacentHTML("beforeend", `<p class="axisnote">Fixed best-evolved harness: retraining from SFT, plotted at the training lengths of E₀, E₂, and E₄.</p>`);
+$("#evo27").insertAdjacentHTML("beforeend", `<p class="axisnote">The 27B manager keeps E₂ after the second round. Controls are endpoints after two rounds on 27B.</p>`);
+$("#evo-table").innerHTML = `<table><thead><tr><th>Series</th>${CATS.map(c=>`<th>${c}</th>`).join("")}</tr></thead><tbody>
+<tr class="grp"><td colspan="7">9B manager</td></tr>
+<tr><td>9B answer agent</td>${EVO.m9.a9.map(v=>`<td>${v.toFixed(2)}</td>`).join("")}</tr>
+<tr><td>27B answer agent</td>${EVO.m9.a27.map(v=>`<td>${v.toFixed(2)}</td>`).join("")}</tr>
+<tr><td>Fixed best-evolved harness</td>${EVO.m9.fixed.map(v=>`<td>${v==null?"":v.toFixed(2)}</td>`).join("")}</tr>
+<tr><td>Matched continuation</td><td colspan="6">${EVO.m9.cont.toFixed(2)}</td></tr>
+<tr class="grp"><td colspan="7">27B manager</td></tr>
+<tr><td>9B answer agent</td>${EVO.m27.a9.map(v=>`<td>${v.toFixed(2)}</td>`).join("")}</tr>
+<tr><td>27B answer agent</td>${EVO.m27.a27.map(v=>`<td>${v.toFixed(2)}</td>`).join("")}</tr>
+<tr><td>Matched continuation</td><td colspan="6">${EVO.m27.cont.toFixed(2)}</td></tr>
+<tr><td>9B recipe transfer</td><td colspan="6">${EVO.m27.recipe.toFixed(2)}</td></tr>
+<tr><td>GPT proposer</td><td colspan="6">${EVO.m27.gpt.toFixed(2)}</td></tr></tbody></table>`;
+
+/* ---------- leaderboard (Table 1) ---------- */
+const LB_COLS = {
+  mg:{name:"Mem-Gallery", cols:["Extraction","Reasoning","Management","Average"]},
+  me:{name:"MemEye", cols:["Y1","Y2","Y3","Average"]},
+  lc:{name:"LoCoMo", cols:["Direct","Compositional–temporal","Open–robustness","Average"]}
+};
+const GROUPS = {ref:"Frontier capacity references", free:"Training-free memory methods", trained:"External trained managers", ours:"Ours: Qwen3.5-9B memory policy"};
+const LB = [
+  ["GPT-5.6 Luna","ref",[89.4,74.1,86.9,85.2],[64.8,62.6,74.8,64.6],[76.5,70.4,59.6,70.0]],
+  ["Claude Sonnet 5","ref",[86.2,84.8,81.7,85.2],[62.4,52.8,64.5,57.2],[76.5,71.7,70.0,73.2]],
+  ["Full Memory (Text)","free",[39.0,23.4,74.6,38.7],[19.1,24.5,38.9,23.7],[24.5,21.1,80.4,38.9]],
+  ["FIFO","free",[20.5,3.7,70.9,24.7],[28.4,23.2,33.9,26.1],[3.4,5.1,84.5,25.6]],
+  ["RAG","free",[50.7,57.0,82.1,56.3],[32.5,29.4,52.7,32.9],[58.1,44.4,79.5,60.2]],
+  ["Generative Agents","free",[29.8,21.5,78.7,33.7],[27.5,22.0,46.4,27.2],[14.2,15.1,84.5,33.2]],
+  ["MemGPT","free",[48.3,51.6,78.0,53.0],[33.9,28.0,47.3,27.2],[58.7,43.1,78.6,59.8]],
+  ["Full Memory (Multimodal)","free",[34.6,11.2,67.2,33.5],[33.9,29.8,45.5,32.4],[13.8,11.4,80.6,32.3]],
+  ["NGM","free",[88.1,70.1,87.3,83.3],[74.8,52.4,79.8,62.6],[48.7,35.6,79.8,53.3]],
+  ["AUGUSTUS","free",[66.1,61.4,79.5,67.4],[67.5,46.6,72.7,55.9],[44.7,33.3,81.1,51.0]],
+  ["UniversalRAG","free",[90.1,70.6,73.5,83.3],[75.8,52.8,76.4,63.4],[58.2,44.6,78.6,60.0]],
+  ["Memory-R2","trained",[75.8,49.1,83.6,74.0],[80.0,62.1,81.4,67.0],[53.3,39.8,77.4,55.8]],
+  ["MemAgent","trained",[36.3,18.2,79.9,40.3],[35.1,28.2,35.7,33.6],[27.3,22.2,82.8,38.6]],
+  ["MemRSI-Env","ours",[84.4,78.5,89.9,83.8],[73.1,57.7,75.4,64.6],[71.1,56.4,78.8,68.8]],
+  ["MemRSI-Warmup","ours",[85.8,77.8,82.1,83.2],[73.4,63.8,75.0,68.1],[72.9,60.9,80.2,71.3]],
+  ["MemRSI","ours",[89.3,85.5,87.3,88.0],[80.4,64.0,75.5,70.6],[76.3,64.5,80.7,74.0]]
+].map(([name,group,mg,me,lc]) => ({name,group,mg,me,lc}));
+const lbState = {bench:"all", metric:3, groups:{ref:true,free:true,trained:true,ours:true}};
+const lbValue = m => lbState.bench==="all" ? (m.mg[3]+m.me[3]+m.lc[3])/3 : m[lbState.bench][lbState.metric];
+function renderLB(){
+  $("#lb-bench").innerHTML = [["all","Average of three"],["mg","Mem-Gallery"],["me","MemEye"],["lc","LoCoMo"]].map(([k,n]) => `<button data-k="${k}" aria-pressed="${lbState.bench===k}">${n}</button>`).join("");
+  const sel = $("#lb-metric");
+  if (lbState.bench==="all"){ sel.innerHTML = `<option>Benchmark averages</option>`; sel.disabled = true; }
+  else { sel.disabled = false; sel.innerHTML = LB_COLS[lbState.bench].cols.map((c,i) => `<option value="${i}" ${i===lbState.metric?"selected":""}>${c}</option>`).join(""); }
+  $("#lb-groups").innerHTML = Object.entries(GROUPS).map(([k,n]) => `<button class="toggle" data-k="${k}" aria-pressed="${lbState.groups[k]}">${n}</button>`).join("");
+  const rows = LB.filter(m => lbState.groups[m.group]).map(m => ({m, v:lbValue(m)})).sort((a,b) => b.v-a.v);
+  hbars($("#lb-chart"), rows.map(({m,v}) => ({label:m.name, v, hl:m.name==="MemRSI",
+    color: m.name==="MemRSI" ? C.blue : m.group==="ours" ? C.blueSoft : C.gray, hatch:m.group==="ref",
+    tip:`<b>${m.name}</b><br>${GROUPS[m.group]}<br>${f1(v)}`})));
+  $("#lb-note").textContent = lbState.bench==="all"
+    ? "Mean of the three benchmark averages, judge score (%). MemRSI averages 77.5, 8.6 points above the strongest controlled baseline, UniversalRAG."
+    : `${LB_COLS[lbState.bench].name}, ${LB_COLS[lbState.bench].cols[lbState.metric].toLowerCase()}, judge score (%). Benchmark averages are computed over all questions, including categories not shown.`;
+  if (!rows.length) $("#lb-chart").innerHTML = `<p class="axisnote">All method groups are hidden. Turn a group back on or reset.</p>`;
+}
+$("#lb-bench").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; lbState.bench = b.dataset.k; lbState.metric = 3; renderLB(); });
+$("#lb-metric").addEventListener("change", e => { lbState.metric = +e.target.value; renderLB(); });
+$("#lb-groups").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; lbState.groups[b.dataset.k] = !lbState.groups[b.dataset.k]; renderLB(); });
+$("#lb-reset").addEventListener("click", () => { lbState.bench="all"; lbState.metric=3; for (const k in lbState.groups) lbState.groups[k]=true; renderLB(); });
+renderLB();
+(function(){
+  const short = {"Extraction":"Ext.","Reasoning":"Reas.","Management":"Mgmt.","Average":"Avg.","Direct":"Dir.","Compositional–temporal":"Comp.-T.","Open–robustness":"Open-R."};
+  let t = `<table><thead><tr><th>Method</th>`;
+  for (const [k,p] of [["mg","MG"],["me","ME"],["lc","LC"]]) t += LB_COLS[k].cols.map(c => `<th>${p} ${short[c]||c}</th>`).join("");
+  t += `</tr></thead><tbody>`;
+  let g = null;
+  LB.forEach(m => {
+    if (m.group !== g){ g = m.group; t += `<tr class="grp"><td colspan="13">${GROUPS[g]}</td></tr>`; }
+    t += `<tr class="${m.name==="MemRSI"?"ours":""}"><td>${m.name}</td>${[...m.mg,...m.me,...m.lc].map(v => `<td>${f1(v)}</td>`).join("")}</tr>`;
+  });
+  $("#lb-table").innerHTML = t + `</tbody></table>`;
+})();
+
+/* ---------- transfer (Tables 3 and 6, Fig. 10) ---------- */
+const TR = [
+  {n:"Mem-Gallery (training)", env:83.8, sc:85.6, rsi:88.0, urag:83.3, ngm:83.3, gain:4.2},
+  {n:"MemEye", env:64.6, sc:66.5, rsi:69.7, urag:63.4, ngm:62.6, gain:5.1},
+  {n:"LoCoMo", env:68.8, sc:72.0, rsi:71.9, urag:60.0, ngm:53.3, gain:3.1},
+  {n:"MemLens", env:52.7, sc:62.4, rsi:63.1, urag:59.4, ngm:57.4, gain:10.4},
+  {n:"LongMemEval", env:76.8, sc:84.2, rsi:81.6, urag:72.4, ngm:63.8, gain:4.8},
+  {n:"LME-v2 Web", env:52.4, sc:50.1, rsi:53.9, urag:26.8, ngm:22.0, gain:1.5},
+  {n:"LME-v2 Enterprise", env:41.4, sc:51.0, rsi:52.7, urag:27.8, ngm:19.3, gain:11.3},
+  {n:"PersonaMem*", env:61.6, sc:70.5, rsi:72.7, urag:72.7, ngm:72.5, gain:11.1}
+];
+const trState = {sort:"gain", sc:true, base:false};
+function renderTR(){
+  $("#tr-sort").innerHTML = [["gain","Sort by gain"],["paper","Paper order"]].map(([k,n]) => `<button data-k="${k}" aria-pressed="${trState.sort===k}">${n}</button>`).join("");
+  $("#tr-show").innerHTML = `<button class="toggle" data-k="sc" aria-pressed="${trState.sc}">SC-GRPO</button><button class="toggle" data-k="base" aria-pressed="${trState.base}">UniversalRAG and NGM</button>`;
+  const rows = [...TR]; if (trState.sort==="gain") rows.sort((a,b) => b.gain-a.gain);
+  dumbbell($("#tr-chart"), rows.map(r => ({label:r.n, from:r.env, to:r.rsi, gainText:sgn(r.gain),
+    extra:[...(trState.sc?[{v:r.sc,color:C.peach}]:[]), ...(trState.base?[{v:r.urag,color:C.gray,shape:"dia"},{v:r.ngm,color:C.lilac,shape:"dia"}]:[])],
+    tip:`<b>${r.n}</b><br>MemRSI-Env: ${f1(r.env)}<br>SC-GRPO: ${f1(r.sc)}<br>MemRSI: ${f1(r.rsi)}<br>UniversalRAG: ${f1(r.urag)}<br>NGM: ${f1(r.ngm)}`})), {lo:15, hi:92});
+}
+$("#tr-sort").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; trState.sort = b.dataset.k; renderTR(); });
+$("#tr-show").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; trState[b.dataset.k] = !trState[b.dataset.k]; renderTR(); });
+renderTR();
+
+/* ---------- manager sizes (Fig. 4) and answer agents (Fig. 5) ---------- */
+const MG = {
+  "Mem-Gallery":[["Gemma4-4B",38.8,62.7,"+23.9"],["Qwen3.5-9B",83.8,88.0,"+4.2"],["Qwen3.8-27B",87.0,88.1,"+1.1"]],
+  "MemEye":[["Gemma4-4B",43.3,63.4,"+20.2"],["Qwen3.5-9B",64.6,70.6,"+6.0"],["Qwen3.8-27B",66.8,70.6,"+3.8"]]
+};
+let mgBench = "Mem-Gallery";
+function renderMG(){
+  $("#mg-bench").innerHTML = Object.keys(MG).map(k => `<button data-k="${k}" aria-pressed="${mgBench===k}">${k}</button>`).join("");
+  dumbbell($("#mg-chart"), MG[mgBench].map(([n,a,b,g]) => ({label:n, from:a, to:b, gainText:g})), {lo:30, hi:92, fromName:"Env manager", toName:"Trained manager"});
+}
+$("#mg-bench").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; mgBench = b.dataset.k; renderMG(); });
+renderMG();
+dumbbell($("#aa-chart"), [["Qwen3.5-9B",83.8,88.0,"+4.2"],["Qwen3.8-27B",84.6,89.4,"+4.8"],["GPT-5.6 Luna",82.0,88.3,"+6.3"],["Claude Sonnet 5",80.6,84.4,"+3.8"]]
+  .map(([n,a,b,g]) => ({label:n, from:a, to:b, gainText:g})), {lo:78, hi:91, fromName:"Env bank", toName:"MemRSI bank"});
+
+/* ---------- further analysis ---------- */
+hbars($("#f-rev-a"), [["E₁ Per-operation credit",0.30,C.lilac],["E₂ Final-bank feedback",1.05,C.mint],["E₃ State-change grouping",0.24,C.blue],["E₄ Support-only variance",0.82,C.blue]]
+  .map(([l,v,c]) => ({label:l, v, color:c, text:sgn(v,2)})), {max:5.6});
+hbars($("#f-rev-b"), [["Memory Build",-4.58],["Memory Read",-1.00]]
+  .map(([l,v]) => ({label:l, v, color:C.rose, text:sgn(v,2)})), {max:5.6});
+dots($("#f-ladder"), [
+  {label:"Free-form memory (w/o Environment)", v:78.20, color:"#fff"},
+  {label:"Structured memory (MemRSI-Env)", v:83.80, color:C.gray},
+  {label:"+ SFT", v:83.22, color:C.gray},
+  {label:"+ Standard GRPO", v:81.65, color:C.rose},
+  {label:"+ SC-GRPO (E₀)", v:85.62, color:C.blueSoft},
+  {label:"Matched continuation", v:84.36, color:C.rose},
+  {label:"Fixed best-evolved harness", v:86.33, color:C.mint},
+  {label:"Recursive evolution (E₄)", v:88.03, color:C.blue, hl:true}], {lo:76, hi:90, fmt:v=>v.toFixed(2)});
+hbars($("#f-tokens"), [
+  {label:"Mem-Gallery", v:63.1, color:C.blue, text:"63.1% (4/4)"},
+  {label:"MemEye", v:6.4, color:C.rose, text:"−6.4% (2/4)", tip:"<b>MemEye</b><br>Median reduction −6.4%: the learned bank is smaller in 2 of 4 histories."},
+  {label:"LoCoMo", v:51.7, color:C.blue, text:"51.7% (6/6)"}], {max:105});
+hbars($("#f-rel"), [
+  {label:"Mem-Gallery", v:5.6, color:C.blue, text:"105.6%"},
+  {label:"MemEye", v:10.0, color:C.blue, text:"110.0%"},
+  {label:"LoCoMo", v:19.8, color:C.blue, text:"119.8%"}], {max:30});
+dumbbell($("#f-fifo"), [["LoCoMo open–robustness",84.5,80.7],["LoCoMo direct",3.4,76.3],["Mem-Gallery management",70.9,87.3],["Mem-Gallery reasoning",3.7,85.5]]
+  .map(([n,a,b]) => ({label:n, from:a, to:b})), {lo:0, hi:100, fromName:"FIFO", toName:"MemRSI", fromColor:C.peach, noGain:true});
+$("#f-fifo").insertAdjacentHTML("beforeend", `<div class="legend" style="margin-top:4px"><span><i class="sw dot" style="background:${C.peach}"></i>FIFO</span><span><i class="sw dot" style="background:${C.blue}"></i>MemRSI</span><span>judge score (%)</span></div>`);
+
+/* ---------- BibTeX ---------- */
+$("#copy-bib").addEventListener("click", async e => {
+  const b = e.currentTarget, txt = $("#bibtex").textContent;
+  try { await navigator.clipboard.writeText(txt); b.textContent = "Copied"; }
+  catch { const r = document.createRange(); r.selectNodeContents($("#bibtex")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = "Selected. Press Ctrl+C"; }
+  setTimeout(() => { b.textContent = "Copy BibTeX"; }, 2200);
+});
+</script>
+</body>
+</html>
