@@ -1,0 +1,88 @@
+{
+  "schema_version": "learning-harness-frontier-round-v1",
+  "round": 5,
+  "status": "FORMAL_REJECTED",
+  "parent_frontier": {
+    "round": 4,
+    "checkpoint": "artifacts/learning_harness_evolution_qwen_v1/round_04_frontier/runs/frontier_r2_final_state_anchored_loao_exact10_20261027T015807Z/runtime/training/step-10-final",
+    "adapter_sha256": "e0c282cad3e66b8d8127475591316b46c16251c130e4db0e6a341e6fdb8f6eb2",
+    "formal_judge_mean": 0.8697183098591549
+  },
+  "proposal": {
+    "model": "Qwen3.5-9B",
+    "precision": "bfloat16",
+    "title": "Operation-Priority Deterministic Counterfactual Allocation",
+    "raw_proposal_sha256": "1c402e6c5093599bf693665496316447ed871aec9d449333af99571ecd40a9cb",
+    "candidate_count": 1,
+    "portfolio_search": false
+  },
+  "modification": {
+    "granularity": "session",
+    "credit_assignment": "final_state_anchored_loao_v1_with_operation_priority",
+    "selection_strategy": "state_modifying_first_v1",
+    "state_modifying_operations": ["UPDATE", "DELETE"],
+    "within_stratum_order": ["selection_priority_desc", "action_index_asc"],
+    "max_ablations_per_trajectory": 4,
+    "max_answer_qa_calls_per_trajectory": 16,
+    "reward_change": false,
+    "routing_change": false,
+    "extra_model_calls": 0
+  },
+  "training": {
+    "policy_initializer": "parent_frontier",
+    "kl_reference": "parent_frontier",
+    "learning_rate": 0.000001,
+    "learning_rate_cap": 0.000001,
+    "optimizer_steps": 10,
+    "ddp_world_size": 8,
+    "groups_per_step": 8,
+    "rollouts_per_group": 8,
+    "trajectories_per_step": 64,
+    "seed": 42,
+    "prefix_cache_mode": "rebuild_exact80_greedily_from_round04_frontier",
+    "total_h200_gpus": 56
+  },
+  "candidate": {
+    "run": "artifacts/learning_harness_evolution_qwen_v1/round_05_frontier/runs/frontier_r4_operation_priority_loao_exact10_20261027T040522Z",
+    "checkpoint": "artifacts/learning_harness_evolution_qwen_v1/round_05_frontier/runs/frontier_r4_operation_priority_loao_exact10_20261027T040522Z/runtime/training/step-10-final",
+    "adapter_sha256": "2a56d6ca6cfc2f08375545e1e3709d204818e805179563f7dbd51fef2a3651dd",
+    "optimizer_steps": 10,
+    "activation_gates_passed": 10,
+    "active_groups": 80,
+    "credit_pairs": 1756,
+    "mean_reward": 0.5482970584962877,
+    "mean_f1": 0.5905497711348702,
+    "mean_kl_per_token": 0.0002062672386114957,
+    "mean_gradient_norm": 0.1610161244869232,
+    "max_conservation_residual": 2.220446049250313e-16,
+    "trace_processing_failures": 0,
+    "eligible_update_actions": 26,
+    "budget_selected_update_actions": 26,
+    "scored_update_actions": 26,
+    "nonzero_update_marginals": 15,
+    "prefix_cache_sha256": "b1cebc3473986638fb3b3e5e755d7fb9d678e6e4d55abd6e213204a8519d8691"
+  },
+  "formal_evaluation": {
+    "status": "COMPLETE",
+    "run": "$FSX/MMT-R1/artifacts/results/learning_harness_evolution_qwen_v1/round_05_frontier/frontier_r4_operation_priority_loao_exact10_formal_20261027T052300Z",
+    "examples": 426,
+    "primary_metric": "judge_mean",
+    "promotion_threshold_strictly_greater_than": 0.8697183098591549,
+    "harness": "frozen_memgallery_gme_top10_evidence_qwen35_answer_thinking_medium_llama33_judge",
+    "receipt_sha256": "d9940586d2bc0fd467cd559aae668f3d0e1d16b23ce0ea83db7df9f7583e790a",
+    "metrics": {
+      "count": 426,
+      "judge_mean": 0.8532863849765259,
+      "judge_rounded_ge_0_5": 0.903755868544601,
+      "token_f1": 0.6748232527530312,
+      "exact_match": 0.49765258215962443
+    },
+    "promotion": {
+      "decision": "REJECT",
+      "parent_judge_mean": 0.8697183098591549,
+      "candidate_judge_mean": 0.8532863849765259,
+      "delta": -0.016431924882629,
+      "retained_frontier_round": 4
+    }
+  }
+}

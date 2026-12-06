@@ -1,0 +1,24 @@
+{
+  "schema_version": "learning-harness-frontier-disposition-v1",
+  "round": 10,
+  "decision": "REJECT",
+  "parent_frontier_round": 9,
+  "primary_metric": "judge_mean",
+  "parent_primary_value": 0.8802816901408451,
+  "candidate_primary_value": 0.8509389671361502,
+  "primary_delta": -0.02934272300469487,
+  "candidate_checkpoint": "artifacts/learning_harness_evolution_qwen_v1/round_10_frontier/runs/frontier_r9_per_qa_sign_coherence_exact10_20261027T143245Z/runtime/training/step-10-final",
+  "candidate_adapter_sha256": "48396c051f76984e1b1ceb296096cfd35662dfe53995b886ee904e613cb76223",
+  "formal_receipt": "$FSX/MMT-R1/artifacts/results/learning_harness_evolution_qwen_v1/round_10_frontier/frontier_r9_per_qa_sign_coherence_exact10_formal_20261027T155046Z/FINAL_RECEIPT.json",
+  "formal_receipt_sha256": "823ebaca43f1537426590ffa909409274b9c91793d00749c16c8a8c800b8f5b5",
+  "metrics": {
+    "count": 426,
+    "judge_mean": 0.8509389671361502,
+    "judge_rounded_ge_0_5": 0.8943661971830986,
+    "token_f1": 0.7026227087984831,
+    "exact_match": 0.5375586854460094
+  },
+  "retained_frontier_round": 9,
+  "next_round_learning_rate_cap": 0.000001,
+  "candidate_is_eligible_as_parent": false
+}

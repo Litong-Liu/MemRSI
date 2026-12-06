@@ -1,0 +1,30 @@
+{
+  "schema_version": "learning-harness-evolution-resume-v1",
+  "status": "RESUMED_BY_ACTIVE_GOAL",
+  "resumed_at_utc": "2026-10-28T08:25:31Z",
+  "historical_stop_receipt": "experiments/learning_harness_evolution_qwen_v1/EVOLUTION_STOP_RECEIPT.json",
+  "historical_stop_receipt_sha256": "efcf853117f25a9c6cffdf83c882618a21b67c141b2299a87aa31bae16c99a04",
+  "retained_frontier_round": 9,
+  "retained_frontier_adapter_sha256": "fd457dadafce39f1ec2add8b692800b20fc2fd085bad19b5e9693476459892e8",
+  "next_round": 13,
+  "workflow": [
+    "analyze retained frontier and rejected candidates",
+    "generate one Qwen BF16 proposal",
+    "implement and validate the proposal",
+    "train exactly ten optimizer steps on 56 H200 GPUs",
+    "run the frozen full formal evaluation",
+    "retain only a strict judge-mean improvement",
+    "repeat from the retained frontier"
+  ],
+  "controls": {
+    "proposal_model": "Qwen3.5-9B BF16 with thinking",
+    "policy_parent": "exact Round-09 frontier",
+    "kl_reference": "exact Round-09 frontier",
+    "learning_rate": 0.000001,
+    "training_steps": 10,
+    "groups_per_step": 8,
+    "rollouts_per_group": 8,
+    "training_gpus": 56,
+    "primary_selection_metric": "frozen 426-example Llama-3.3 judge mean"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "title": "Bounded Chunked Session Rollouts with Trace-Native LOAO",
+  "hypothesis": "Reducing the temporal scope of the rollout unit from the full session to bounded chunks (e.g., 5 turns) increases the density of counterfactual credit assignment events per optimizer step, mitigating the exclusion rate caused by session-level truncation or invalidity without altering the underlying action schema or reward definition.",
+  "measured_bottleneck": "Session-level truncation invalidates entire trajectories, reducing action credit density (only ~35% of actions locally scored, ~14% trajectories excluded before counterfactual scoring).",
+  "algorithm": "GRPO with Chunked Session Rollouts and Trace-Native LOAO",
+  "temporal_granularity": "chunked_session",
+  "credit_assignment": "loao_action_v1",
+  "correctness_invariants": "Prefix remains session-level (unchanged). Action schema unchanged. Reward definition unchanged (sum of chunk rewards). Memory executor semantics unchanged. Dataset, episode order, seed, initializer, frozen prefix state, and formal evaluation harness unchanged.",
+  "implementation_plan": "1. Define a fixed chunk size (e.g., 5 turns). 2. In accumulate_episode, split segment_turns into contiguous chunks. 3. For each chunk, construct a temporary episode_row with adjusted start_turn and num_turns. 4. Call rollout_session_episode for each chunk (retaining prefix_records). 5. Aggregate rewards and advantages across chunks. 6. Retain LOAO per chunk. 7. Ensure chunk boundaries do not split mid-action (handled by turn-level granularity).",
+  "cli_contract": "No CLI change; run from the same initializer, schedule, reward, and exact prefix cache.",
+  "prelaunch_tests": "Verify that splitting segment_turns into chunks preserves the prefix_records and related_topk retrieval for each chunk. Verify that LOAO counterfactual scoring is active for each chunk.",
+  "runtime_activation_gate": "Before the first optimizer mutation, require at least one active chunk, finite action advantages, scored actions, and non-zero routed action-policy-gradient mass.",
+  "logging_contract": "Log active chunks, scored action count/fraction, skip reasons, counterfactual calls, action advantage mass, and action/token routing.",
+  "extra_cost": "Increased vLLM generation calls (N chunks * G generations). Bounded by chunk size.",
+  "ten_step_success_criteria": "Complete exactly 10 optimizer steps; activate action credit in at least five steps; produce non-zero scored actions and action-policy-gradient mass; keep all objective metrics finite.",
+  "risks_and_guards": "Chunk boundary effects. Guard: Ensure chunk boundaries do not split mid-action (handled by turn-level granularity). Guard: Ensure prefix consistency.",
+  "next_round_if_retained": "Evolve chunk size (adaptive) or mix session/chunk weights."
+}

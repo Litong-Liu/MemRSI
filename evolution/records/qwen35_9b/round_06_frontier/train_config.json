@@ -1,0 +1,77 @@
+{
+  "schema_version": "learning-harness-frontier-round-v1",
+  "round": 6,
+  "status": "COMPLETE_RETAINED",
+  "parent_frontier": {
+    "round": 4,
+    "checkpoint": "artifacts/learning_harness_evolution_qwen_v1/round_04_frontier/runs/frontier_r2_final_state_anchored_loao_exact10_20261027T015807Z/runtime/training/step-10-final",
+    "adapter_sha256": "e0c282cad3e66b8d8127475591316b46c16251c130e4db0e6a341e6fdb8f6eb2",
+    "formal_judge_mean": 0.8697183098591549
+  },
+  "proposal": {
+    "model": "Qwen3.5-9B",
+    "precision": "bfloat16",
+    "thinking": false,
+    "title": "Adaptive Temporal Boundaries for Final-State Anchored LOAO",
+    "artifact": "artifacts/learning_harness_evolution_qwen_v1/round_06_frontier/proposer/qwen35_bf16_v1/proposal.json",
+    "raw_proposal_sha256": "700d7e74f2afbd46148653d2c8ed9c4e4f874b0b6bc8d2f74fcfa88cf6fcc187",
+    "candidate_count": 1,
+    "portfolio_search": false
+  },
+  "modification": {
+    "granularity": "session",
+    "credit_assignment": "final_state_anchored_loao_v1_with_adaptive_boundaries",
+    "boundary_operations": ["UPDATE", "DELETE"],
+    "segment_mass_allocation": "equal_over_active_segments",
+    "within_segment_routing": "round04_final_state_anchored_directional_loao",
+    "trajectory_advantage_mass_conserved": true,
+    "unscored_actions_masked": true,
+    "counterfactual_selection_strategy": "evidence_priority_v1",
+    "max_ablations_per_trajectory": 4,
+    "max_answer_qa_calls_per_trajectory": 16,
+    "reward_change": false,
+    "extra_model_calls": 0
+  },
+  "training": {
+    "policy_initializer": "parent_frontier",
+    "kl_reference": "parent_frontier",
+    "learning_rate": 0.000001,
+    "learning_rate_cap": 0.000001,
+    "optimizer_steps": 10,
+    "ddp_world_size": 8,
+    "groups_per_step": 8,
+    "rollouts_per_group": 8,
+    "trajectories_per_step": 64,
+    "seed": 42,
+    "total_h200_gpus": 56
+  },
+  "prefix_cache": {
+    "mode": "reuse_content_bound_exact80",
+    "cache": "artifacts/learning_harness_evolution_qwen_v1/round_05_frontier/runs/frontier_r4_operation_priority_loao_exact10_20261027T040522Z/runtime/prefix_cache/exact80_prefix_cache.json",
+    "manifest": "artifacts/learning_harness_evolution_qwen_v1/round_05_frontier/runs/frontier_r4_operation_priority_loao_exact10_20261027T040522Z/runtime/prefix_cache/exact80_prefix_cache.manifest.json",
+    "cache_sha256": "b1cebc3473986638fb3b3e5e755d7fb9d678e6e4d55abd6e213204a8519d8691",
+    "initializer_adapter_sha256": "e0c282cad3e66b8d8127475591316b46c16251c130e4db0e6a341e6fdb8f6eb2",
+    "source_commit": "b467c1f687f6db05f402c9f5391594967dd941d3",
+    "source_tree": "107523a37954d37038ff0517eb5b4a3963579588",
+    "source_worktree": "$FSX/MMT-R1-learning-harness-qwen-r5-prefix-source"
+  },
+  "prelaunch_validation": {
+    "adaptive_router_tests_passed": 17,
+    "combined_relevant_tests_passed": 52,
+    "known_unrelated_historical_identity_failure": "test_smoke_objective_formulas_and_round1_source_identity",
+    "git_diff_check_passed": true
+  },
+  "retention": {
+    "primary_metric": "frozen_426_example_judge_mean",
+    "strictly_greater_than": 0.8697183098591549,
+    "rejected_candidates_never_parent_next_round": true
+  },
+  "result": {
+    "training_run": "artifacts/learning_harness_evolution_qwen_v1/round_06_frontier/runs/frontier_r4_adaptive_boundaries_loao_exact10_20261027T060400Z",
+    "checkpoint": "artifacts/learning_harness_evolution_qwen_v1/round_06_frontier/runs/frontier_r4_adaptive_boundaries_loao_exact10_20261027T060400Z/runtime/training/step-10-final",
+    "adapter_sha256": "5e7512413c66cd0e5d9c8243adb770fa7519793e6b5bcea27074c90d42d2a413",
+    "formal_receipt": "$FSX/MMT-R1/artifacts/results/learning_harness_evolution_qwen_v1/round_06_frontier/frontier_r4_adaptive_boundaries_loao_exact10_formal_20261027T071352Z/FINAL_RECEIPT.json",
+    "formal_judge_mean": 0.8720657276995305,
+    "decision": "RETAIN"
+  }
+}

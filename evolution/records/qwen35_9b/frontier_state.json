@@ -1,0 +1,40 @@
+{
+  "schema_version": "learning-harness-frontier-state-v1",
+  "current_round": 9,
+  "checkpoint": "artifacts/learning_harness_evolution_qwen_v1/round_09_frontier/runs/frontier_r6_support_confined_variance_control_exact10_20261027T120134Z/runtime/training/step-10-final",
+  "adapter_sha256": "fd457dadafce39f1ec2add8b692800b20fc2fd085bad19b5e9693476459892e8",
+  "formal_metrics": {
+    "count": 426,
+    "judge_mean": 0.8802816901408451,
+    "judge_rounded_ge_0_5": 0.9272300469483568,
+    "token_f1": 0.7241140795110435,
+    "exact_match": 0.5610328638497653
+  },
+  "next_round": 13,
+  "next_round_learning_rate": 0.000001,
+  "next_round_policy_initializer": "current_frontier",
+  "next_round_kl_reference": "current_frontier",
+  "next_round_prefix_action": "validate_or_rebuild_content_bound_exact80_prefix_cache_from_round09_frontier_with_vllm",
+  "last_evaluated_candidate": {
+    "round": 12,
+    "decision": "REJECT",
+    "judge_mean": 0.8573943661971831,
+    "adapter_sha256": "bc59cf8a2ad0b50678dc3c3d0e5dd85aa04325a5c625c63d556ed6f51d8c68c1"
+  },
+  "last_attempted_candidate": {
+    "round": 12,
+    "decision": "REJECT",
+    "decision_stage": "frozen_formal_evaluation",
+    "status": "COMPLETED_10_STEPS_AND_REJECTED",
+    "attempted_global_step": 10,
+    "completed_global_step": 10,
+    "optimizer_step_applied": true,
+    "formal_evaluation_performed": true,
+    "candidate_checkpoint": "artifacts/learning_harness_evolution_qwen_v1/round_12_frontier/runs/frontier_r9_ordered_prefix_deletion_path_exact10_20261027T175443Z/runtime/training/step-10-final",
+    "candidate_adapter_sha256": "bc59cf8a2ad0b50678dc3c3d0e5dd85aa04325a5c625c63d556ed6f51d8c68c1",
+    "candidate_is_eligible_as_parent": false,
+    "formal_receipt": "$FSX/MMT-R1/artifacts/results/learning_harness_evolution_qwen_v1/round_12_frontier/frontier_r9_ordered_prefix_deletion_path_exact10_formal_20261027T211612Z/FINAL_RECEIPT.json",
+    "formal_receipt_sha256": "7e821ed580ee878e52d4d4bcd434f27d40d4921874b1f9099dd8c7fbeb84c1e3"
+  },
+  "resume_receipt": "experiments/learning_harness_evolution_qwen_v1/EVOLUTION_RESUME_RECEIPT.json"
+}

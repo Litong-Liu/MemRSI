@@ -1,0 +1,2 @@
+# Optional: Gemini teacher used to generate the MemRSI-Warmup SFT data.
+google-genai

@@ -1,0 +1,58 @@
+{
+  "schema_version": "learning-harness-frontier-round-v1",
+  "round": 4,
+  "status": "RETAINED_FRONTIER",
+  "parent_frontier": {
+    "round": 2,
+    "checkpoint": "artifacts/learning_harness_evolution_qwen_v1/round_02/runs/action_loao_exact10_20261025T205423Z/runtime/training/step-10-final",
+    "adapter_sha256": "bef04d38b383c3ed380fa43f10998ca6d18102d4292c7fce7fd963eedd1004c8",
+    "formal_judge_mean": 0.8591549295774648
+  },
+  "modification": {
+    "name": "session_level_final_state_anchored_action_credit",
+    "granularity": "session",
+    "credit_assignment": "final_state_anchored_loao_v1",
+    "trajectory_mass_conservation_tolerance": 0.0001,
+    "normalization_epsilon": 0.000001,
+    "minimum_directional_actions": 4,
+    "unscored_actions": "masked"
+  },
+  "training": {
+    "policy_initializer": "parent_frontier",
+    "kl_reference": "parent_frontier",
+    "learning_rate": 0.000002,
+    "learning_rate_cap": 0.000002,
+    "optimizer_steps": 10,
+    "ddp_world_size": 8,
+    "groups_per_step": 8,
+    "rollouts_per_group": 8,
+    "trajectories_per_step": 64,
+    "seed": 42,
+    "prefix_cache_mode": "reuse_r2_bound_cache_after_rejected_candidate",
+    "prefix_cache_sha256": "085101874cafdc614d6db1241cb9f334b52171798536ffc0323670295e0cdea0",
+    "schedule_sha256": "f04965840a4e4c6c6867c43799958c5695fb32b7031d826bdc955443a19641cd",
+    "total_h200_gpus": 56
+  },
+  "candidate": {
+    "run": "artifacts/learning_harness_evolution_qwen_v1/round_04_frontier/runs/frontier_r2_final_state_anchored_loao_exact10_20261027T015807Z",
+    "checkpoint": "artifacts/learning_harness_evolution_qwen_v1/round_04_frontier/runs/frontier_r2_final_state_anchored_loao_exact10_20261027T015807Z/runtime/training/step-10-final",
+    "adapter_sha256": "e0c282cad3e66b8d8127475591316b46c16251c130e4db0e6a341e6fdb8f6eb2",
+    "optimizer_steps": 10,
+    "activation_gates_passed": 10,
+    "active_trajectories": 511,
+    "total_trajectories": 640,
+    "scored_actions": 1730,
+    "total_actions": 4611,
+    "mean_kl_per_token": 0.0002147542192618503
+  },
+  "promotion": {
+    "formal_examples": 426,
+    "primary_metric": "judge_mean",
+    "parent_value": 0.8591549295774648,
+    "candidate_value": 0.8697183098591549,
+    "decision": "RETAIN",
+    "formal_receipt": "$FSX/MMT-R1/artifacts/results/learning_harness_evolution_qwen_v1/round_04_frontier/frontier_r2_final_state_anchored_loao_exact10_formal_20261027T030535Z/FINAL_RECEIPT.json",
+    "next_frontier_round": 4,
+    "next_round_learning_rate": 0.000001
+  }
+}

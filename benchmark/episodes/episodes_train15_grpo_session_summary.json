@@ -1,0 +1,1696 @@
+{
+  "split_file": "benchmark/splits/file_order_train15_grpo.jsonl",
+  "qa_group_size": 5,
+  "audit": {
+    "audit_passed": true,
+    "granularity": "session",
+    "num_dialogues": 15,
+    "num_episodes": 181,
+    "num_qas_covered": 1091,
+    "episode_span_min": 10,
+    "episode_span_max": 42,
+    "episode_span_mean": 16.17,
+    "qa_count_min": 1,
+    "qa_count_max": 28,
+    "per_dialogue": {
+      "AI_Robotics_Automation_Future_Tech": {
+        "turns": 185,
+        "sessions": 12,
+        "episodes": 12,
+        "spans": [
+          11,
+          32,
+          11,
+          17,
+          15,
+          12,
+          13,
+          12,
+          12,
+          28,
+          10,
+          12
+        ],
+        "qa_counts": [
+          4,
+          8,
+          3,
+          4,
+          3,
+          9,
+          3,
+          3,
+          2,
+          7,
+          2,
+          1
+        ],
+        "excluded_qas_no_clue": 8,
+        "sessions_without_qas": 0
+      },
+      "Academic_Animal_Pet_Research_Life": {
+        "turns": 177,
+        "sessions": 14,
+        "episodes": 14,
+        "spans": [
+          12,
+          12,
+          17,
+          13,
+          10,
+          12,
+          14,
+          10,
+          11,
+          12,
+          12,
+          12,
+          19,
+          11
+        ],
+        "qa_counts": [
+          1,
+          13,
+          4,
+          3,
+          4,
+          6,
+          3,
+          3,
+          2,
+          2,
+          3,
+          4,
+          18,
+          1
+        ],
+        "excluded_qas_no_clue": 10,
+        "sessions_without_qas": 0
+      },
+      "Architecture_Art_Culture_Exhibition_Technology": {
+        "turns": 186,
+        "sessions": 14,
+        "episodes": 14,
+        "spans": [
+          10,
+          11,
+          15,
+          13,
+          19,
+          19,
+          13,
+          14,
+          12,
+          12,
+          13,
+          11,
+          11,
+          13
+        ],
+        "qa_counts": [
+          1,
+          13,
+          3,
+          2,
+          2,
+          5,
+          7,
+          4,
+          1,
+          5,
+          6,
+          1,
+          6,
+          4
+        ],
+        "excluded_qas_no_clue": 14,
+        "sessions_without_qas": 0
+      },
+      "Astronomy_Physics_Scientific_Experiments_Cosmology": {
+        "turns": 203,
+        "sessions": 11,
+        "episodes": 11,
+        "spans": [
+          12,
+          20,
+          22,
+          21,
+          20,
+          20,
+          17,
+          16,
+          16,
+          16,
+          23
+        ],
+        "qa_counts": [
+          3,
+          8,
+          5,
+          3,
+          6,
+          5,
+          6,
+          1,
+          3,
+          4,
+          5
+        ],
+        "excluded_qas_no_clue": 5,
+        "sessions_without_qas": 0
+      },
+      "Baking_Dessert_Daily_Life_Skill": {
+        "turns": 262,
+        "sessions": 15,
+        "episodes": 15,
+        "spans": [
+          15,
+          12,
+          13,
+          21,
+          15,
+          16,
+          17,
+          24,
+          21,
+          18,
+          25,
+          19,
+          18,
+          14,
+          14
+        ],
+        "qa_counts": [
+          2,
+          2,
+          7,
+          4,
+          9,
+          4,
+          5,
+          28,
+          1,
+          2,
+          24,
+          4,
+          4,
+          3,
+          4
+        ],
+        "excluded_qas_no_clue": 8,
+        "sessions_without_qas": 0
+      },
+      "Dog_Behavior_Research_Academic_Life": {
+        "turns": 180,
+        "sessions": 11,
+        "episodes": 11,
+        "spans": [
+          12,
+          14,
+          15,
+          16,
+          16,
+          17,
+          17,
+          20,
+          14,
+          22,
+          17
+        ],
+        "qa_counts": [
+          6,
+          10,
+          4,
+          5,
+          3,
+          5,
+          4,
+          2,
+          7,
+          4,
+          11
+        ],
+        "excluded_qas_no_clue": 2,
+        "sessions_without_qas": 0
+      },
+      "Education_Career_Research_Lifestyle": {
+        "turns": 227,
+        "sessions": 12,
+        "episodes": 12,
+        "spans": [
+          20,
+          22,
+          10,
+          26,
+          28,
+          14,
+          12,
+          21,
+          22,
+          21,
+          12,
+          19
+        ],
+        "qa_counts": [
+          4,
+          4,
+          2,
+          24,
+          8,
+          4,
+          5,
+          18,
+          5,
+          2,
+          3,
+          13
+        ],
+        "excluded_qas_no_clue": 14,
+        "sessions_without_qas": 0
+      },
+      "Entrepreneurship_Blockchain_Economics_Logistics_Nature": {
+        "turns": 144,
+        "sessions": 10,
+        "episodes": 10,
+        "spans": [
+          10,
+          10,
+          11,
+          12,
+          11,
+          15,
+          12,
+          11,
+          22,
+          30
+        ],
+        "qa_counts": [
+          8,
+          3,
+          4,
+          3,
+          3,
+          4,
+          3,
+          7,
+          17,
+          26
+        ],
+        "excluded_qas_no_clue": 12,
+        "sessions_without_qas": 0
+      },
+      "Global_Travel_Cultural_Sightseeing": {
+        "turns": 176,
+        "sessions": 10,
+        "episodes": 10,
+        "spans": [
+          13,
+          10,
+          13,
+          23,
+          12,
+          13,
+          14,
+          10,
+          42,
+          26
+        ],
+        "qa_counts": [
+          2,
+          11,
+          5,
+          17,
+          8,
+          7,
+          3,
+          5,
+          16,
+          10
+        ],
+        "excluded_qas_no_clue": 3,
+        "sessions_without_qas": 0
+      },
+      "Global_Travel_Sustainable_Fashion_Design": {
+        "turns": 159,
+        "sessions": 9,
+        "episodes": 9,
+        "spans": [
+          17,
+          16,
+          23,
+          12,
+          22,
+          17,
+          15,
+          23,
+          14
+        ],
+        "qa_counts": [
+          2,
+          10,
+          14,
+          3,
+          9,
+          11,
+          8,
+          16,
+          2
+        ],
+        "excluded_qas_no_clue": 3,
+        "sessions_without_qas": 0
+      },
+      "Home_Health_Lifestyle_Product": {
+        "turns": 163,
+        "sessions": 10,
+        "episodes": 10,
+        "spans": [
+          14,
+          19,
+          26,
+          11,
+          28,
+          11,
+          13,
+          12,
+          16,
+          13
+        ],
+        "qa_counts": [
+          3,
+          5,
+          27,
+          2,
+          10,
+          3,
+          3,
+          4,
+          2,
+          3
+        ],
+        "excluded_qas_no_clue": 12,
+        "sessions_without_qas": 0
+      },
+      "Home_Repair_Maintenance_Cleaning": {
+        "turns": 270,
+        "sessions": 18,
+        "episodes": 18,
+        "spans": [
+          11,
+          17,
+          15,
+          16,
+          17,
+          11,
+          16,
+          16,
+          12,
+          15,
+          17,
+          15,
+          13,
+          22,
+          16,
+          13,
+          18,
+          10
+        ],
+        "qa_counts": [
+          2,
+          4,
+          2,
+          1,
+          4,
+          4,
+          3,
+          4,
+          3,
+          2,
+          3,
+          3,
+          5,
+          3,
+          2,
+          3,
+          2,
+          3
+        ],
+        "excluded_qas_no_clue": 15,
+        "sessions_without_qas": 0
+      },
+      "Landscape_Travel_Architecture_Nature": {
+        "turns": 173,
+        "sessions": 11,
+        "episodes": 11,
+        "spans": [
+          16,
+          18,
+          13,
+          14,
+          12,
+          12,
+          14,
+          28,
+          11,
+          15,
+          20
+        ],
+        "qa_counts": [
+          11,
+          7,
+          4,
+          4,
+          3,
+          2,
+          3,
+          18,
+          9,
+          7,
+          19
+        ],
+        "excluded_qas_no_clue": 5,
+        "sessions_without_qas": 0
+      },
+      "Music_Dance_Theater_Performance_Learning": {
+        "turns": 220,
+        "sessions": 14,
+        "episodes": 14,
+        "spans": [
+          16,
+          22,
+          14,
+          20,
+          19,
+          15,
+          13,
+          14,
+          21,
+          14,
+          13,
+          13,
+          12,
+          14
+        ],
+        "qa_counts": [
+          4,
+          3,
+          2,
+          2,
+          3,
+          4,
+          4,
+          6,
+          3,
+          4,
+          1,
+          4,
+          2,
+          3
+        ],
+        "excluded_qas_no_clue": 12,
+        "sessions_without_qas": 0
+      },
+      "Nature_Economics_Programming_Student_Life": {
+        "turns": 201,
+        "sessions": 10,
+        "episodes": 10,
+        "spans": [
+          22,
+          18,
+          32,
+          15,
+          22,
+          14,
+          22,
+          14,
+          22,
+          20
+        ],
+        "qa_counts": [
+          16,
+          11,
+          11,
+          4,
+          16,
+          8,
+          24,
+          3,
+          18,
+          15
+        ],
+        "excluded_qas_no_clue": 10,
+        "sessions_without_qas": 0
+      }
+    }
+  },
+  "per_dialogue_stats": [
+    {
+      "data_name": "AI_Robotics_Automation_Future_Tech",
+      "num_turns_total": 185,
+      "num_sessions": 12,
+      "num_selected_qas": 57,
+      "num_qas_with_completion_turn": 49,
+      "num_excluded_qas_no_clue": 8,
+      "excluded_qas": [
+        {
+          "qa_index": 3,
+          "question": "Did Julian mention any specific application cases of artificial intelligence in the aerospace field?"
+        },
+        {
+          "qa_index": 6,
+          "question": "Did Julian consider purchasing a robotic vacuum cleaner?"
+        },
+        {
+          "qa_index": 19,
+          "question": "Did the user mention the specific types of AI models or systems used in cybersecurity?"
+        },
+        {
+          "qa_index": 25,
+          "question": "Did Julian mention any specific AI companies or technologies used in mental health care?"
+        },
+        {
+          "qa_index": 28,
+          "question": "Did Julian mention any ethical concerns regarding AI’s use in the creative industries?"
+        },
+        {
+          "qa_index": 38,
+          "question": "Did Julian discuss specific regulations or treaties to prevent misuse of autonomous drones?"
+        },
+        {
+          "qa_index": 42,
+          "question": "Did Julian mention any specific solutions to the ethical concerns about digital twins being exploited by companies?"
+        },
+        {
+          "qa_index": 56,
+          "question": "Based on the conversation history, would Julian expect the AI to be able to predict the future outcome of a sports game with 100% accuracy?"
+        }
+      ],
+      "num_unmatched_clue_refs": 0,
+      "num_episodes": 12,
+      "episode_spans": [
+        11,
+        32,
+        11,
+        17,
+        15,
+        12,
+        13,
+        12,
+        12,
+        28,
+        10,
+        12
+      ],
+      "episode_qa_counts": [
+        4,
+        8,
+        3,
+        4,
+        3,
+        9,
+        3,
+        3,
+        2,
+        7,
+        2,
+        1
+      ],
+      "sessions_without_qas": []
+    },
+    {
+      "data_name": "Academic_Animal_Pet_Research_Life",
+      "num_turns_total": 177,
+      "num_sessions": 14,
+      "num_selected_qas": 77,
+      "num_qas_with_completion_turn": 67,
+      "num_excluded_qas_no_clue": 10,
+      "excluded_qas": [
+        {
+          "qa_index": 7,
+          "question": "What is the name of Lena's friend Amy's cat?"
+        },
+        {
+          "qa_index": 22,
+          "question": "Did the seminar speaker mention using machine learning to analyze animal vocalizations?"
+        },
+        {
+          "qa_index": 24,
+          "question": "What is the name of Lucy's Scotch Terrier dog?"
+        },
+        {
+          "qa_index": 26,
+          "question": "What is the name of Lucy’s cat?"
+        },
+        {
+          "qa_index": 38,
+          "question": "Did Lena mention using any productivity apps or timers for studying?"
+        },
+        {
+          "qa_index": 45,
+          "question": "What is the name of Lena’s brother’s dog?"
+        },
+        {
+          "qa_index": 50,
+          "question": "Did Lena mention Lumi playing with any toys at the gathering?"
+        },
+        {
+          "qa_index": 52,
+          "question": "When did Lena meet her new pet: a Papillon dog?"
+        },
+        {
+          "qa_index": 73,
+          "question": "Did Lena mention considering any accessories to pair with the dresses?"
+        },
+        {
+          "qa_index": 76,
+          "question": "What did Lena and Lumi think of the scenery in Allentown during their trip?"
+        }
+      ],
+      "num_unmatched_clue_refs": 0,
+      "num_episodes": 14,
+      "episode_spans": [
+        12,
+        12,
+        17,
+        13,
+        10,
+        12,
+        14,
+        10,
+        11,
+        12,
+        12,
+        12,
+        19,
+        11
+      ],
+      "episode_qa_counts": [
+        1,
+        13,
+        4,
+        3,
+        4,
+        6,
+        3,
+        3,
+        2,
+        2,
+        3,
+        4,
+        18,
+        1
+      ],
+      "sessions_without_qas": []
+    },
+    {
+      "data_name": "Architecture_Art_Culture_Exhibition_Technology",
+      "num_turns_total": 186,
+      "num_sessions": 14,
+      "num_selected_qas": 74,
+      "num_qas_with_completion_turn": 60,
+      "num_excluded_qas_no_clue": 14,
+      "excluded_qas": [
+        {
+          "qa_index": 1,
+          "question": "Did Julian ask about the characteristics of Chinese architecture?"
+        },
+        {
+          "qa_index": 8,
+          "question": "Did Julian think that the construction of the Great Pyramid is related to alien civilizations?"
+        },
+        {
+          "qa_index": 19,
+          "question": "Do you think some of the art pieces Julian like are modernist?"
+        },
+        {
+          "qa_index": 20,
+          "question": "Does Julian ever say music cannot create immersive worlds?"
+        },
+        {
+          "qa_index": 22,
+          "question": "Did Julian mention attending an art school in Japan?"
+        },
+        {
+          "qa_index": 25,
+          "question": "Did Julian ever say he dislikes abstract paintings?"
+        },
+        {
+          "qa_index": 27,
+          "question": "Did Julian consider purchasing related art books?"
+        },
+        {
+          "qa_index": 30,
+          "question": "Is there a teahouse named \"Qingfeng Pavilion\" in the ancient town?"
+        },
+        {
+          "qa_index": 38,
+          "question": "Did Julian ever mention having a fear of VR technology?"
+        },
+        {
+          "qa_index": 43,
+          "question": "Did any dialogue mention Gaudí having visited Tibet?"
+        },
+        {
+          "qa_index": 53,
+          "question": "Did Julian mention Van Gogh's works in the exhibition?"
+        },
+        {
+          "qa_index": 61,
+          "question": "Was there a food experience area set up in the art exhibition?"
+        },
+        {
+          "qa_index": 66,
+          "question": "Did Julian mention Baroque paintings in the conversation?"
+        },
+        {
+          "qa_index": 70,
+          "question": "Did Julian mention any specific laws or policies restricting AI-generated art?"
+        }
+      ],
+      "num_unmatched_clue_refs": 0,
+      "num_episodes": 14,
+      "episode_spans": [
+        10,
+        11,
+        15,
+        13,
+        19,
+        19,
+        13,
+        14,
+        12,
+        12,
+        13,
+        11,
+        11,
+        13
+      ],
+      "episode_qa_counts": [
+        1,
+        13,
+        3,
+        2,
+        2,
+        5,
+        7,
+        4,
+        1,
+        5,
+        6,
+        1,
+        6,
+        4
+      ],
+      "sessions_without_qas": []
+    },
+    {
+      "data_name": "Astronomy_Physics_Scientific_Experiments_Cosmology",
+      "num_turns_total": 203,
+      "num_sessions": 11,
+      "num_selected_qas": 54,
+      "num_qas_with_completion_turn": 49,
+      "num_excluded_qas_no_clue": 5,
+      "excluded_qas": [
+        {
+          "qa_index": 11,
+          "question": "Did Leo mention specific light intensity differences between the control and experimental groups in the experiment?"
+        },
+        {
+          "qa_index": 19,
+          "question": "Which brand of thermometer does Leo use in the helium balloon experiment?"
+        },
+        {
+          "qa_index": 23,
+          "question": "What is the exact humidity percentage during Leo’s sound-speed measurement in his yard?"
+        },
+        {
+          "qa_index": 40,
+          "question": "Did Leo mention how the multiverse theory is related to quantum mechanics?"
+        },
+        {
+          "qa_index": 47,
+          "question": "Did Leo mention how Jade accidentally invented?"
+        }
+      ],
+      "num_unmatched_clue_refs": 0,
+      "num_episodes": 11,
+      "episode_spans": [
+        12,
+        20,
+        22,
+        21,
+        20,
+        20,
+        17,
+        16,
+        16,
+        16,
+        23
+      ],
+      "episode_qa_counts": [
+        3,
+        8,
+        5,
+        3,
+        6,
+        5,
+        6,
+        1,
+        3,
+        4,
+        5
+      ],
+      "sessions_without_qas": []
+    },
+    {
+      "data_name": "Baking_Dessert_Daily_Life_Skill",
+      "num_turns_total": 262,
+      "num_sessions": 15,
+      "num_selected_qas": 111,
+      "num_qas_with_completion_turn": 103,
+      "num_excluded_qas_no_clue": 8,
+      "excluded_qas": [
+        {
+          "qa_index": 1,
+          "question": "What's the relationship between baking and weight loss?"
+        },
+        {
+          "qa_index": 5,
+          "question": "Did Maya discuss making sourdough bread?"
+        },
+        {
+          "qa_index": 12,
+          "question": "Did Maya bring chocolate brownies to her coworkers?"
+        },
+        {
+          "qa_index": 27,
+          "question": "Did Maya mention visiting a French patisserie during her autumn walk?"
+        },
+        {
+          "qa_index": 36,
+          "question": "Was yogurt used in the home baking process?"
+        },
+        {
+          "qa_index": 38,
+          "question": "Did Maya photograph any roses during the autumn outing?"
+        },
+        {
+          "qa_index": 81,
+          "question": "Did Maya consider buying winter boots during the shopping conversation?"
+        },
+        {
+          "qa_index": 103,
+          "question": "Was sesame used when making candied fruit?"
+        }
+      ],
+      "num_unmatched_clue_refs": 0,
+      "num_episodes": 15,
+      "episode_spans": [
+        15,
+        12,
+        13,
+        21,
+        15,
+        16,
+        17,
+        24,
+        21,
+        18,
+        25,
+        19,
+        18,
+        14,
+        14
+      ],
+      "episode_qa_counts": [
+        2,
+        2,
+        7,
+        4,
+        9,
+        4,
+        5,
+        28,
+        1,
+        2,
+        24,
+        4,
+        4,
+        3,
+        4
+      ],
+      "sessions_without_qas": []
+    },
+    {
+      "data_name": "Dog_Behavior_Research_Academic_Life",
+      "num_turns_total": 180,
+      "num_sessions": 11,
+      "num_selected_qas": 63,
+      "num_qas_with_completion_turn": 61,
+      "num_excluded_qas_no_clue": 2,
+      "excluded_qas": [
+        {
+          "qa_index": 46,
+          "question": "Besides AAAI, are IJCAI and ICML also important academic conferences in artificial intelligence?"
+        },
+        {
+          "qa_index": 47,
+          "question": "Is the abstract deadline for AAAI 2024 July 25th of that year?"
+        }
+      ],
+      "num_unmatched_clue_refs": 0,
+      "num_episodes": 11,
+      "episode_spans": [
+        12,
+        14,
+        15,
+        16,
+        16,
+        17,
+        17,
+        20,
+        14,
+        22,
+        17
+      ],
+      "episode_qa_counts": [
+        6,
+        10,
+        4,
+        5,
+        3,
+        5,
+        4,
+        2,
+        7,
+        4,
+        11
+      ],
+      "sessions_without_qas": []
+    },
+    {
+      "data_name": "Education_Career_Research_Lifestyle",
+      "num_turns_total": 227,
+      "num_sessions": 12,
+      "num_selected_qas": 106,
+      "num_qas_with_completion_turn": 92,
+      "num_excluded_qas_no_clue": 14,
+      "excluded_qas": [
+        {
+          "qa_index": 3,
+          "question": "Did the conversation mention any specific philosopher who created the idea of moral luck?"
+        },
+        {
+          "qa_index": 6,
+          "question": "Did Lin mention the name of any professor she plans to email?"
+        },
+        {
+          "qa_index": 7,
+          "question": "Did Lin need the SAT for her graduate school applications?"
+        },
+        {
+          "qa_index": 11,
+          "question": "Did the conversation discuss specific scholarship opportunities?"
+        },
+        {
+          "qa_index": 12,
+          "question": "Based on the conversation, would the user consider giving up on improving their spoken English if they find it difficult to understand native speakers even after months of practice?"
+        },
+        {
+          "qa_index": 26,
+          "question": "Did Lin purchase any jackets during this fall shopping session?"
+        },
+        {
+          "qa_index": 41,
+          "question": "Does Lin like history?"
+        },
+        {
+          "qa_index": 51,
+          "question": "Did the conversation mention experimental neuroscience data supporting or rejecting free will?"
+        },
+        {
+          "qa_index": 59,
+          "question": "Did the conversation cite any specific legal article regulating AI governance?"
+        },
+        {
+          "qa_index": 76,
+          "question": "Did Lin mention trying on any sweaters in person before making the decision?"
+        },
+        {
+          "qa_index": 83,
+          "question": "Did Lin say she was fluent in ASL?"
+        },
+        {
+          "qa_index": 84,
+          "question": "Did Lin mention a specific DOI of any accessibility research paper she read?"
+        },
+        {
+          "qa_index": 90,
+          "question": "Was Lin used to studying in the evening?"
+        },
+        {
+          "qa_index": 104,
+          "question": "Did Lin mention specific HCI faculty members she wants to work with?"
+        }
+      ],
+      "num_unmatched_clue_refs": 0,
+      "num_episodes": 12,
+      "episode_spans": [
+        20,
+        22,
+        10,
+        26,
+        28,
+        14,
+        12,
+        21,
+        22,
+        21,
+        12,
+        19
+      ],
+      "episode_qa_counts": [
+        4,
+        4,
+        2,
+        24,
+        8,
+        4,
+        5,
+        18,
+        5,
+        2,
+        3,
+        13
+      ],
+      "sessions_without_qas": []
+    },
+    {
+      "data_name": "Entrepreneurship_Blockchain_Economics_Logistics_Nature",
+      "num_turns_total": 144,
+      "num_sessions": 10,
+      "num_selected_qas": 90,
+      "num_qas_with_completion_turn": 78,
+      "num_excluded_qas_no_clue": 12,
+      "excluded_qas": [
+        {
+          "qa_index": 8,
+          "question": "How to view Walmart’s success story?"
+        },
+        {
+          "qa_index": 11,
+          "question": "In the conversation, did Alex mention the cost of implementing blockchain in various industries?"
+        },
+        {
+          "qa_index": 17,
+          "question": "How blockchain would affect healthcare costs?"
+        },
+        {
+          "qa_index": 21,
+          "question": "Do Alex describe the application of Austrian Economics during modern economic recessions?"
+        },
+        {
+          "qa_index": 23,
+          "question": "Did the conversation mention specific governments or organizations developing their own digital currencies?"
+        },
+        {
+          "qa_index": 26,
+          "question": "Did Alex mention the carbon footprint of Bitcoin mining?"
+        },
+        {
+          "qa_index": 29,
+          "question": "Did the conversation talk about the specific loan interest rate Alex needs to pay for startup funding?"
+        },
+        {
+          "qa_index": 32,
+          "question": "Which specific brand of eco-friendly packaging material user are using?"
+        },
+        {
+          "qa_index": 42,
+          "question": "Did the conversation mention specific carbon offset certification standards for logistics?"
+        },
+        {
+          "qa_index": 45,
+          "question": "Did Alex mention the average lifespan of a Myrtle Warbler?"
+        },
+        {
+          "qa_index": 61,
+          "question": "Did Alex photograph butterflies during the hike?"
+        },
+        {
+          "qa_index": 87,
+          "question": "Did Alex photograph any fish in the lake?"
+        }
+      ],
+      "num_unmatched_clue_refs": 0,
+      "num_episodes": 10,
+      "episode_spans": [
+        10,
+        10,
+        11,
+        12,
+        11,
+        15,
+        12,
+        11,
+        22,
+        30
+      ],
+      "episode_qa_counts": [
+        8,
+        3,
+        4,
+        3,
+        3,
+        4,
+        3,
+        7,
+        17,
+        26
+      ],
+      "sessions_without_qas": []
+    },
+    {
+      "data_name": "Global_Travel_Cultural_Sightseeing",
+      "num_turns_total": 176,
+      "num_sessions": 10,
+      "num_selected_qas": 87,
+      "num_qas_with_completion_turn": 84,
+      "num_excluded_qas_no_clue": 3,
+      "excluded_qas": [
+        {
+          "qa_index": 52,
+          "question": "When did Maria travel to Peterborough?"
+        },
+        {
+          "qa_index": 59,
+          "question": "When will Maria travel to Thailand?"
+        },
+        {
+          "qa_index": 64,
+          "question": "Did Maria visit Lingyin Temple during her Hangzhou stay?"
+        }
+      ],
+      "num_unmatched_clue_refs": 0,
+      "num_episodes": 10,
+      "episode_spans": [
+        13,
+        10,
+        13,
+        23,
+        12,
+        13,
+        14,
+        10,
+        42,
+        26
+      ],
+      "episode_qa_counts": [
+        2,
+        11,
+        5,
+        17,
+        8,
+        7,
+        3,
+        5,
+        16,
+        10
+      ],
+      "sessions_without_qas": []
+    },
+    {
+      "data_name": "Global_Travel_Sustainable_Fashion_Design",
+      "num_turns_total": 159,
+      "num_sessions": 9,
+      "num_selected_qas": 78,
+      "num_qas_with_completion_turn": 75,
+      "num_excluded_qas_no_clue": 3,
+      "excluded_qas": [
+        {
+          "qa_index": 2,
+          "question": "Did Sophie mention specific cultural festivals she plan to attend in Singapore?"
+        },
+        {
+          "qa_index": 30,
+          "question": "Has Sophie decided on any specific sustainable brands in London that they want to visit?"
+        },
+        {
+          "qa_index": 76,
+          "question": "Is there any detailed information about Sophie’s planned mentorship initiative such as curriculum or partners?"
+        }
+      ],
+      "num_unmatched_clue_refs": 0,
+      "num_episodes": 9,
+      "episode_spans": [
+        17,
+        16,
+        23,
+        12,
+        22,
+        17,
+        15,
+        23,
+        14
+      ],
+      "episode_qa_counts": [
+        2,
+        10,
+        14,
+        3,
+        9,
+        11,
+        8,
+        16,
+        2
+      ],
+      "sessions_without_qas": []
+    },
+    {
+      "data_name": "Home_Health_Lifestyle_Product",
+      "num_turns_total": 163,
+      "num_sessions": 10,
+      "num_selected_qas": 74,
+      "num_qas_with_completion_turn": 62,
+      "num_excluded_qas_no_clue": 12,
+      "excluded_qas": [
+        {
+          "qa_index": 1,
+          "question": "What exact filter model number does Alex’s future air purifier use?"
+        },
+        {
+          "qa_index": 4,
+          "question": "Based on the conversation, if someone is interested in the air purifier's compatibility with a specific brand of home-automation systems for integrated environmental control and its ability to emit negative ions for air ionization, what would be the answer?"
+        },
+        {
+          "qa_index": 10,
+          "question": "Based on the conversation, if someone is interested in a mattress's compatibility with a specific brand of adjustable bed frame and its ability to connect to a smart device for sleep tracking, what would be the answer?"
+        },
+        {
+          "qa_index": 20,
+          "question": "Based on the conversation, if someone is interested in using artificial grow lights for the plants or adding automated watering systems, what would be the answer?"
+        },
+        {
+          "qa_index": 39,
+          "question": "Which exact chair model did Alex finally buy?"
+        },
+        {
+          "qa_index": 42,
+          "question": "Which brand of ergonomic chair did Alex finally choose?"
+        },
+        {
+          "qa_index": 51,
+          "question": "If someone is interested in smart desk organizers with built-in wireless charging or LED lighting features, what would be the answer?"
+        },
+        {
+          "qa_index": 57,
+          "question": "Based on the conversation, if someone is interested in the desk lamp's compatibility with a specific brand of smart home systems for voice-controlled operation and its ability to change colors according to the mood of the reader, what would be the answer?"
+        },
+        {
+          "qa_index": 59,
+          "question": "Based on the conversation, if someone is interested in the toothbrush's compatibility with a smartphone app for tracking oral health data and its ability to connect to a smart mirror for integrated oral care reminders, what would be the answer?"
+        },
+        {
+          "qa_index": 66,
+          "question": "Based on the conversation, if someone is interested in the coffee maker's compatibility with a specific brand of smart home systems for remote-controlled brewing and its ability to make different types of coffee drinks like lattes and cappuccinos without additional equipment, what would be the answer?"
+        },
+        {
+          "qa_index": 69,
+          "question": "Based on the conversation, if someone asks if the air fryer can connect to a smart home system for remote control, what would be the answer?"
+        },
+        {
+          "qa_index": 73,
+          "question": "Based on the conversation, would a person choose a wet napkin to clean up a large, sticky mess?"
+        }
+      ],
+      "num_unmatched_clue_refs": 0,
+      "num_episodes": 10,
+      "episode_spans": [
+        14,
+        19,
+        26,
+        11,
+        28,
+        11,
+        13,
+        12,
+        16,
+        13
+      ],
+      "episode_qa_counts": [
+        3,
+        5,
+        27,
+        2,
+        10,
+        3,
+        3,
+        4,
+        2,
+        3
+      ],
+      "sessions_without_qas": []
+    },
+    {
+      "data_name": "Home_Repair_Maintenance_Cleaning",
+      "num_turns_total": 270,
+      "num_sessions": 18,
+      "num_selected_qas": 68,
+      "num_qas_with_completion_turn": 53,
+      "num_excluded_qas_no_clue": 15,
+      "excluded_qas": [
+        {
+          "qa_index": 2,
+          "question": "Did the user use a vacuum cleaner during the cleaning?"
+        },
+        {
+          "qa_index": 7,
+          "question": "Did the conversation mention any specific brands of tea tree oil?"
+        },
+        {
+          "qa_index": 10,
+          "question": "How does the user clean urine stains on the curtains?"
+        },
+        {
+          "qa_index": 12,
+          "question": "Did the user mention what issues might arise if a rusty cast iron skillet is used under extreme conditions?"
+        },
+        {
+          "qa_index": 17,
+          "question": "Did Marcus mention any specific brands of nonstick pan repair spray?"
+        },
+        {
+          "qa_index": 23,
+          "question": "Did Marcus purchase any new power tools during this workshop cleanup?"
+        },
+        {
+          "qa_index": 27,
+          "question": "Which smart lock cylinder should the users choose to replace the current one?"
+        },
+        {
+          "qa_index": 32,
+          "question": "Since the user had to replace the chain and fix a hole in the inner tube, did she also encounter issues with the bike's frame during the repair process?"
+        },
+        {
+          "qa_index": 35,
+          "question": "Did Marcus install a ceiling fan in his garage?"
+        },
+        {
+          "qa_index": 42,
+          "question": "Did the user mention that a suction cup can be used as a limit device in the design?"
+        },
+        {
+          "qa_index": 46,
+          "question": "How does the user disassemble metal clips?"
+        },
+        {
+          "qa_index": 51,
+          "question": "Did Marcus mention using a voltage tester to check his electrical outlets?"
+        },
+        {
+          "qa_index": 55,
+          "question": "Did the user finally decide to buy the iPhone 15?"
+        },
+        {
+          "qa_index": 61,
+          "question": "Did Marcus install solar panels to reduce energy consumption?"
+        },
+        {
+          "qa_index": 67,
+          "question": "Did the user say to replace the air conditioner with a new one?"
+        }
+      ],
+      "num_unmatched_clue_refs": 0,
+      "num_episodes": 18,
+      "episode_spans": [
+        11,
+        17,
+        15,
+        16,
+        17,
+        11,
+        16,
+        16,
+        12,
+        15,
+        17,
+        15,
+        13,
+        22,
+        16,
+        13,
+        18,
+        10
+      ],
+      "episode_qa_counts": [
+        2,
+        4,
+        2,
+        1,
+        4,
+        4,
+        3,
+        4,
+        3,
+        2,
+        3,
+        3,
+        5,
+        3,
+        2,
+        3,
+        2,
+        3
+      ],
+      "sessions_without_qas": []
+    },
+    {
+      "data_name": "Landscape_Travel_Architecture_Nature",
+      "num_turns_total": 173,
+      "num_sessions": 11,
+      "num_selected_qas": 92,
+      "num_qas_with_completion_turn": 87,
+      "num_excluded_qas_no_clue": 5,
+      "excluded_qas": [
+        {
+          "qa_index": 9,
+          "question": "When did Ethan travel to Istanbul for sightseeing and observation?"
+        },
+        {
+          "qa_index": 19,
+          "question": "Is the user working on a project related to skyscraper design?"
+        },
+        {
+          "qa_index": 30,
+          "question": "Why does Ethan like the architectural works of Andrea Palladio?"
+        },
+        {
+          "qa_index": 36,
+          "question": "Did Ethan attend a design workshop in Barcelona?"
+        },
+        {
+          "qa_index": 64,
+          "question": "When did Ethan's sister visit the Oriental Pearl Tower in Shanghai?"
+        }
+      ],
+      "num_unmatched_clue_refs": 0,
+      "num_episodes": 11,
+      "episode_spans": [
+        16,
+        18,
+        13,
+        14,
+        12,
+        12,
+        14,
+        28,
+        11,
+        15,
+        20
+      ],
+      "episode_qa_counts": [
+        11,
+        7,
+        4,
+        4,
+        3,
+        2,
+        3,
+        18,
+        9,
+        7,
+        19
+      ],
+      "sessions_without_qas": []
+    },
+    {
+      "data_name": "Music_Dance_Theater_Performance_Learning",
+      "num_turns_total": 220,
+      "num_sessions": 14,
+      "num_selected_qas": 57,
+      "num_qas_with_completion_turn": 45,
+      "num_excluded_qas_no_clue": 12,
+      "excluded_qas": [
+        {
+          "qa_index": 7,
+          "question": "Did the conversation discuss the Arctic Monkeys' specific musical instruments in detail?"
+        },
+        {
+          "qa_index": 10,
+          "question": "Is there a \"Marine Culture Popular Science Area\" at the music festival site?"
+        },
+        {
+          "qa_index": 13,
+          "question": "Did Leo consider volunteering for a concert?"
+        },
+        {
+          "qa_index": 17,
+          "question": "Has Leo discussed the religious elements in Beethoven's music?"
+        },
+        {
+          "qa_index": 18,
+          "question": "In which exact concert hall did Beethoven premiere his Fifth Symphony?"
+        },
+        {
+          "qa_index": 23,
+          "question": "What does Leo think of Schoenberg's sublimation night?"
+        },
+        {
+          "qa_index": 29,
+          "question": "What exact brand and model of electric bass does Leo plan to buy?"
+        },
+        {
+          "qa_index": 42,
+          "question": "What specific move in Latin dance does Leo like?"
+        },
+        {
+          "qa_index": 44,
+          "question": "Has Leo mentioned a specific brand of dance shoes they are using?"
+        },
+        {
+          "qa_index": 49,
+          "question": "Based on the conversation, did the dance training class organize any outdoor dance shooting activities?"
+        },
+        {
+          "qa_index": 52,
+          "question": "How can Leo quickly switch between different dance styles?"
+        },
+        {
+          "qa_index": 56,
+          "question": "Were there any specific details about the stage set?"
+        }
+      ],
+      "num_unmatched_clue_refs": 0,
+      "num_episodes": 14,
+      "episode_spans": [
+        16,
+        22,
+        14,
+        20,
+        19,
+        15,
+        13,
+        14,
+        21,
+        14,
+        13,
+        13,
+        12,
+        14
+      ],
+      "episode_qa_counts": [
+        4,
+        3,
+        2,
+        2,
+        3,
+        4,
+        4,
+        6,
+        3,
+        4,
+        1,
+        4,
+        2,
+        3
+      ],
+      "sessions_without_qas": []
+    },
+    {
+      "data_name": "Nature_Economics_Programming_Student_Life",
+      "num_turns_total": 201,
+      "num_sessions": 10,
+      "num_selected_qas": 136,
+      "num_qas_with_completion_turn": 126,
+      "num_excluded_qas_no_clue": 10,
+      "excluded_qas": [
+        {
+          "qa_index": 3,
+          "question": "Did Aiden photograph any gulls during this coastal birdwatching trip?"
+        },
+        {
+          "qa_index": 27,
+          "question": "Did Aiden bring his own camera to photograph the Norfolk terriers?"
+        },
+        {
+          "qa_index": 33,
+          "question": "Did Aiden use Seaborn library during this plotting practice session?"
+        },
+        {
+          "qa_index": 44,
+          "question": "Did the conversation mention any specific environmental economics textbooks or professors?"
+        },
+        {
+          "qa_index": 62,
+          "question": "Did Aiden photograph any butterflies during this hike?"
+        },
+        {
+          "qa_index": 77,
+          "question": "Did Aiden purchase any Brooklyn Nets jerseys?"
+        },
+        {
+          "qa_index": 96,
+          "question": "Did the lecturer discuss specific conservation organizations or NGOs?"
+        },
+        {
+          "qa_index": 100,
+          "question": "Did Aiden take any anti-anxiety medication?"
+        },
+        {
+          "qa_index": 119,
+          "question": "Did Aiden create a photo journal during this hike?"
+        },
+        {
+          "qa_index": 124,
+          "question": "Did Aiden meet any agricultural researchers at his uncle's farm?"
+        }
+      ],
+      "num_unmatched_clue_refs": 0,
+      "num_episodes": 10,
+      "episode_spans": [
+        22,
+        18,
+        32,
+        15,
+        22,
+        14,
+        22,
+        14,
+        22,
+        20
+      ],
+      "episode_qa_counts": [
+        16,
+        11,
+        11,
+        4,
+        16,
+        8,
+        24,
+        3,
+        18,
+        15
+      ],
+      "sessions_without_qas": []
+    }
+  ]
+}

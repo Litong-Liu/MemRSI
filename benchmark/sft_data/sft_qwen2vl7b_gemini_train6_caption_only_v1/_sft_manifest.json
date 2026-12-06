@@ -1,0 +1,49 @@
+{
+  "allow_partial_dialogues": true,
+  "initial_sft_mixture_target_percent": {
+    "decision_boundary": 15,
+    "natural": 80,
+    "stress": 5
+  },
+  "input_mode": "text_only",
+  "max_completion_length": 8192,
+  "max_images_per_example": 0,
+  "max_prompt_length": 16384,
+  "missing_dialogues_by_source": {
+    "benchmark/expert_trajectories/sft_manager_expert_train6_gemini31pro_original_gme_ttl_binding_v1": [
+      "Astronomy_Physics_Scientific_Experiments_Cosmology",
+      "Music_Dance_Theater_Performance_Learning",
+      "Technology_Ethics_Future_Society"
+    ]
+  },
+  "mixture_policy": "report",
+  "source_generation_fingerprints": [
+    "01cc1eafa62dd6fe160f9c42fb3bcab7e7cb2f4109b1997d89c73291054bafc4"
+  ],
+  "source_trajectory_dirs": [
+    "benchmark/expert_trajectories/sft_manager_expert_train6_gemini31pro_original_gme_ttl_binding_v1"
+  ],
+  "tokenizer": "Qwen/Qwen2-VL-7B-Instruct",
+  "train_action_mix": {
+    "ADD": 594,
+    "UPDATE": 17
+  },
+  "train_examples_with_images": 0,
+  "train_family_mix": {
+    "natural": 69
+  },
+  "train_family_mix_before_selection": {
+    "natural": 69
+  },
+  "train_sessions": 69,
+  "val_action_mix": {
+    "ADD": 103,
+    "UPDATE": 1
+  },
+  "val_dialogue": "Fashion_Personal_Care_Lifestyle_Shopping",
+  "val_examples_with_images": 0,
+  "val_family_mix": {
+    "natural": 9
+  },
+  "val_sessions": 9
+}

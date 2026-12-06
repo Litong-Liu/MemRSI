@@ -1,0 +1,54 @@
+{
+  "schema_version": "learning-harness-qwen-evolution-round-v1",
+  "round": 2,
+  "status": "IMPLEMENTED_PENDING_EXACT10",
+  "proposal_source": {
+    "model": "Qwen3.5-9B",
+    "proposal_sha256": "6642b20441a5f0d1b8ae506ded849689789c4ca4482757602c4bfea323fc655d",
+    "single_proposal_only": true
+  },
+  "modification": {
+    "name": "trace_native_leave_one_action_out_credit",
+    "granularity": "session",
+    "credit_assignment": "loao_action_v1",
+    "max_ablations_per_rollout": 4,
+    "max_answer_qa_calls_per_rollout": 16,
+    "min_scored_actions": 4,
+    "min_scored_fraction": 0.3,
+    "advantage_clip": 3.0,
+    "zero_variance_epsilon": 1e-6,
+    "executor_trace_is_source_of_truth": true,
+    "raw_text_is_span_source_only": true,
+    "invalid_or_inexact_actions_are_masked": true
+  },
+  "fixed_training": {
+    "dataset": "MemGallery",
+    "episodes_jsonl": "benchmark/episodes/episodes_train15_grpo_session_hierarchical_v1.jsonl",
+    "episodes_sha256": "83d17cdc04e08056caf7b955886cb3478d5d1adb7f2a38efd57f61be8404657c",
+    "initializer": "artifacts/hf/MemWorld-manager-sft-grpo-mg",
+    "optimizer_steps": 10,
+    "epochs": 1,
+    "ddp_world_size": 8,
+    "groups_per_step": 8,
+    "rollouts_per_group": 8,
+    "trajectories_per_step": 64,
+    "learning_rate": 1e-5,
+    "kl_beta": 0.03,
+    "temperature": 1.0,
+    "top_p": 1.0,
+    "seed": 42,
+    "max_prompt_tokens": 24576,
+    "max_output_tokens": 8192,
+    "prefix_cache_sha256": "6b6573485239d1568c8f287d7256e95d7b7c010dbb43959299bdce2ad0107736",
+    "schedule_sha256": "f04965840a4e4c6c6867c43799958c5695fb32b7031d826bdc955443a19641cd"
+  },
+  "generation_and_scoring": {
+    "policy_rollout": "32 persistent TP1 vLLM servers with continuous batching",
+    "on_policy_sync": "content-addressed LoRA load and 32-of-32 ACK after every optimizer update",
+    "answer_reward_scorer": "8 independent Qwen3.5-9B BF16 vLLM servers",
+    "retrieval_encoder": "8 independent GME 4.51 sidecars",
+    "total_h200_gpus": 56,
+    "fixed_harness_control": false
+  },
+  "next_round_preference": "Analyze Round-2 diagnostics and propose mixed session/chunk temporal granularity unless evidence supports a stronger practical learning-harness change."
+}

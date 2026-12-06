@@ -1,0 +1,63 @@
+{
+  "schema_version": "learning-harness-round-final-result-v1",
+  "round": 13,
+  "status": "COMPLETE_REJECTED_STOPPED",
+  "proposal": "state-transition-aligned 50/50 trunk/branch credit routing",
+  "parent_frontier_round": 9,
+  "training": {
+    "run": "artifacts/learning_harness_evolution_qwen_v1/round_13_frontier/runs/frontier_r9_state_transition_trunk_branch_exact10_20261028T113445Z",
+    "status": "COMPLETE",
+    "optimizer_steps": 10,
+    "total_h200_gpus": 56,
+    "effective_proposal_steps": [2, 4, 5, 6],
+    "exact_identity_steps": [1, 3, 7, 8, 9, 10],
+    "eligible_fixed_point_steps": [9],
+    "mean_reward_across_steps_and_ranks": 0.5549483193069329,
+    "mean_kl_per_token_across_steps_and_ranks": 0.0001936354203963848,
+    "mean_grad_norm_across_steps": 0.16231244802474976,
+    "final_checkpoint": "artifacts/learning_harness_evolution_qwen_v1/round_13_frontier/runs/frontier_r9_state_transition_trunk_branch_exact10_20261028T113445Z/runtime/training/step-10-final",
+    "adapter_sha256": "2e150480fa6719a0a23f45b224ee5743f4fb21eb6a306927ba8057fcd6a54cc6",
+    "training_metadata_sha256": "f9c479da601cbf10309b10da074e7a415decee64c6ded67895b4e1e2a45d2ff0"
+  },
+  "evaluation": {
+    "memgallery": {
+      "receipt": "$FSX/MMT-R1/artifacts/results/learning_harness_evolution_qwen_v1/round_13_frontier/frontier_r9_state_transition_trunk_branch_exact10_formal_20261028T123900Z/FINAL_RECEIPT.json",
+      "receipt_sha256": "6f83b8568e2550b7d855bbf45e51f5bd39e98c6dba5a71284ccae7ecfc295e67",
+      "count": 426,
+      "judge_mean": 0.8720657276995305,
+      "judge_rounded_ge_0_5": 0.9154929577464789,
+      "token_f1": 0.7129010633066274,
+      "exact_match": 0.539906103286385,
+      "judge_delta_vs_round09": -0.008215962441314617
+    },
+    "memeye": {
+      "receipt": "$FSX/MMT-R1/artifacts/results/learning_harness_evolution_qwen_v1/cross_dataset/round13_memeye_frozen_20261028T123900Z/FINAL_RECEIPT.json",
+      "receipt_sha256": "df9dcfd25b7d2bb1e9b3ab66d821f942053b5d1a925f89d43f496bd22fad7e90",
+      "count": 1030,
+      "judge_mean": 0.7070388349514564,
+      "judge_rounded_ge_0_5": 0.7165048543689321,
+      "token_f1": 0.48864836872304296,
+      "exact_match": 0.6029126213592233,
+      "choice_letter_accuracy": 0.7402912621359223,
+      "judge_delta_vs_round09": 0.009708737864077777,
+      "top30_grouping_saturated_at_nine_rows": 4
+    },
+    "locomo": {
+      "receipt": "$FSX/MMT-R1/artifacts/results/learning_harness_evolution_qwen_v1/cross_dataset/round13_locomo_frozen_20261028T123900Z/FINAL_RECEIPT.json",
+      "receipt_sha256": "61f06cc01a1d1a4459c72090a69d5403e86175e96ca78492d548c203d37c39b8",
+      "count": 1174,
+      "judge_mean": 0.7112436115843271,
+      "judge_rounded_ge_0_5": 0.8040885860306644,
+      "token_f1": 0.38234315878127567,
+      "exact_match": 0.2018739352640545,
+      "judge_delta_vs_round09": -0.007453151618398546
+    }
+  },
+  "disposition": {
+    "decision": "REJECT",
+    "retained_frontier_round": 9,
+    "reason": "The pre-registered MemGallery judge mean decreased; the MemEyes gain is dataset-specific and does not override the selection rule.",
+    "next_round": null,
+    "eligible_for_qwen27_transfer": false
+  }
+}

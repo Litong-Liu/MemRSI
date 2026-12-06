@@ -1,0 +1,32 @@
+{
+  "schema_version": "learning-harness-frontier-disposition-v1",
+  "round": 13,
+  "decision": "REJECT",
+  "parent_frontier_round": 9,
+  "primary_metric": "judge_mean",
+  "parent_primary_value": 0.8802816901408451,
+  "candidate_primary_value": 0.8720657276995305,
+  "primary_delta": -0.008215962441314617,
+  "candidate_checkpoint": "artifacts/learning_harness_evolution_qwen_v1/round_13_frontier/runs/frontier_r9_state_transition_trunk_branch_exact10_20261028T113445Z/runtime/training/step-10-final",
+  "candidate_adapter_sha256": "2e150480fa6719a0a23f45b224ee5743f4fb21eb6a306927ba8057fcd6a54cc6",
+  "formal_receipt": "$FSX/MMT-R1/artifacts/results/learning_harness_evolution_qwen_v1/round_13_frontier/frontier_r9_state_transition_trunk_branch_exact10_formal_20261028T123900Z/FINAL_RECEIPT.json",
+  "formal_receipt_sha256": "6f83b8568e2550b7d855bbf45e51f5bd39e98c6dba5a71284ccae7ecfc295e67",
+  "metrics": {
+    "count": 426,
+    "judge_mean": 0.8720657276995305,
+    "judge_rounded_ge_0_5": 0.9154929577464789,
+    "token_f1": 0.7129010633066274,
+    "exact_match": 0.539906103286385
+  },
+  "delta": {
+    "judge_mean": -0.008215962441314617,
+    "judge_rounded_ge_0_5": -0.011737089201877882,
+    "token_f1": -0.01121301620441606,
+    "exact_match": -0.021126760563380254
+  },
+  "retained_frontier_round": 9,
+  "candidate_is_eligible_as_parent": false,
+  "eligible_for_qwen27_transfer": false,
+  "next_round": null,
+  "stop_reason": "user_requested_stop_after_round13_train_and_formal_eval"
+}

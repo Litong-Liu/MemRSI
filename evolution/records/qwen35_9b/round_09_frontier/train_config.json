@@ -1,0 +1,83 @@
+{
+  "schema_version": "learning-harness-frontier-round-v1",
+  "round": 9,
+  "status": "COMPLETE_RETAINED",
+  "parent_frontier": {
+    "round": 6,
+    "checkpoint": "artifacts/learning_harness_evolution_qwen_v1/round_06_frontier/runs/frontier_r4_adaptive_boundaries_loao_exact10_20261027T060400Z/runtime/training/step-10-final",
+    "adapter_sha256": "5e7512413c66cd0e5d9c8243adb770fa7519793e6b5bcea27074c90d42d2a413",
+    "formal_judge_mean": 0.8720657276995305
+  },
+  "proposal": {
+    "model": "Qwen3.5-9B",
+    "precision": "bfloat16",
+    "title": "Support-Confined Variance Control",
+    "artifact": "artifacts/learning_harness_evolution_qwen_v1/round_09_frontier/proposer/qwen35_bf16_v4_support_preserving_finalize/proposal.json",
+    "proposal_sha256": "d295f0f9d17a6defc2c05df992db2b813d1ec6728e1a9f42e9d53a6360575dee",
+    "original_single_proposal_sha256": "326b4df4d815337ed5931a270d883628ccd8412e1e4f56da1b58f8f75fb48092",
+    "scientific_repair": true,
+    "candidate_count": 1,
+    "portfolio_search": false
+  },
+  "modification": {
+    "granularity": "session",
+    "credit_assignment": "final_state_anchored_loao_v1_with_support_confined_variance_control",
+    "boundary_operations": [
+      "UPDATE",
+      "DELETE"
+    ],
+    "segment_mass_allocation": "equal_over_active_segments",
+    "directional_support": "round06_sign_matched_standardized_exact_replay_marginals",
+    "hard_zero_outside_support": true,
+    "mixing_coefficient": "1/(1+pstdev(raw_marginals_on_support))",
+    "support_uniform_baseline": "segment_advantage/directional_support_size",
+    "free_hyperparameters": 0,
+    "trajectory_advantage_mass_conserved": true,
+    "unscored_actions_masked": true,
+    "counterfactual_selection_strategy": "evidence_priority_v1",
+    "max_ablations_per_trajectory": 4,
+    "max_answer_qa_calls_per_trajectory": 16,
+    "reward_change": false,
+    "extra_model_calls": 0
+  },
+  "training": {
+    "policy_initializer": "parent_frontier",
+    "kl_reference": "parent_frontier",
+    "learning_rate": 0.000001,
+    "learning_rate_cap": 0.000001,
+    "optimizer_steps": 10,
+    "ddp_world_size": 8,
+    "groups_per_step": 8,
+    "rollouts_per_group": 8,
+    "trajectories_per_step": 64,
+    "seed": 42,
+    "total_h200_gpus": 56
+  },
+  "prefix_cache": {
+    "mode": "rebuild_content_bound_exact80_with_vllm",
+    "initializer_adapter_sha256": "5e7512413c66cd0e5d9c8243adb770fa7519793e6b5bcea27074c90d42d2a413",
+    "short_schedule_sha256": "f04965840a4e4c6c6867c43799958c5695fb32b7031d826bdc955443a19641cd",
+    "expected_key_count": 80
+  },
+  "prelaunch_validation": {
+    "router_tests_passed": 30,
+    "combined_relevant_tests_passed": 80,
+    "historical_source_identity_tests_deselected": 1,
+    "randomized_conservation_cases_passed": 1000,
+    "git_diff_check_passed": true
+  },
+  "retention": {
+    "primary_metric": "frozen_426_example_judge_mean",
+    "strictly_greater_than": 0.8720657276995305,
+    "rejected_candidates_never_parent_next_round": true
+  },
+  "outcome": {
+    "training_run": "artifacts/learning_harness_evolution_qwen_v1/round_09_frontier/runs/frontier_r6_support_confined_variance_control_exact10_20261027T120134Z",
+    "optimizer_steps": 10,
+    "candidate_adapter_sha256": "fd457dadafce39f1ec2add8b692800b20fc2fd085bad19b5e9693476459892e8",
+    "formal_judge_mean": 0.8802816901408451,
+    "formal_primary_delta": 0.008215962441314617,
+    "decision": "RETAIN",
+    "retained_frontier_round": 9
+  }
+}

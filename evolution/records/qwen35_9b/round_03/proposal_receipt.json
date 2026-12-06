@@ -1,0 +1,20 @@
+{
+  "schema_version": "learning-harness-qwen-proposal-receipt-v1",
+  "status": "ONE_VALID_PROPOSAL",
+  "round": 3,
+  "model": "$FSX/train/models/Qwen3.5-9B",
+  "precision": "bfloat16",
+  "thinking": false,
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "base_seed": 42,
+  "context_tokens": 262144,
+  "proposal_output_cap": "context_remainder_only",
+  "code_commit": "fa89123ea9f943a585c1b3b2b1949b86c6f4fbfb",
+  "proposal_sha256": "4ffcbef9afc18522d458bf212239084e8e685f1e2e6b5aa81fba327bbe03ffd8",
+  "full_thinking_analysis_sha256": "b9a38734e7ac44e9c3511389f64a2e167176e9db1ede8dce35dd43a559c4f19e",
+  "finalization": "The same full-context Qwen analysis was mechanically finalized with thinking disabled after the first pass exhausted its context in a repetitive tail; no second proposal search was performed.",
+  "candidate_count": 1,
+  "portfolio_search": false,
+  "completed_utc": "2026-10-25T22:26:55.024072+00:00"
+}

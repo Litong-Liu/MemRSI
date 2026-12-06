@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "status": "locked_default",
+  "effective_date": "2026-10-16",
+  "override_policy": "Use every field by default unless the user explicitly overrides it or names a locked historical experiment configuration.",
+  "scope": {
+    "datasets": [
+      "MemGallery",
+      "MemEyes",
+      "LoCoMo"
+    ],
+    "method_family": "ours",
+    "default_manager_checkpoint_variant": "base",
+    "named_variants": [
+      "base",
+      "sft",
+      "rl",
+      "specialist"
+    ]
+  },
+  "manager": {
+    "model_family": "Qwen3.5-9B",
+    "checkpoint_policy": "Use the experiment-named Base/SFT/RL/specialist checkpoint; use Base when unspecified.",
+    "setting_name": "manager_max_non_thinking",
+    "thinking": false,
+    "reasoning_effort": "medium",
+    "context_engine_tokens": 262144,
+    "max_prompt_input_tokens": 229376,
+    "max_output_tokens": 32768,
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 42,
+    "construction_granularity": "session",
+    "prompt_version": "original_frozen",
+    "input_format": "legacy_raw_v0_no_chat_template",
+    "serving_transport": "vllm_openai_completions_stream",
+    "stop_rule": "first_complete_manager_batch_json_or_max_output_tokens",
+    "empty_completion_attempts": 3,
+    "write_update_encoder": {
+      "model": "Qwen3-VL-Embedding-2B",
+      "replace_with_gme_by_default": false
+    }
+  },
+  "retrieval": {
+    "stage": "final_answer_memory_retrieval",
+    "model": "gme-Qwen2-VL-2B-Instruct",
+    "similarity": "cosine",
+    "top_k": 10,
+    "dataset_overrides": {
+      "MemEyes": {
+        "candidate_top_k": 30,
+        "final_top_k": 10,
+        "postprocess": "existing_round_grouping_and_image_join"
+      },
+      "MemGallery": {
+        "final_top_k": 10,
+        "postprocess": "standard"
+      },
+      "LoCoMo": {
+        "final_top_k": 10,
+        "postprocess": "standard"
+      }
+    }
+  },
+  "answer": {
+    "model": "Qwen3.5-9B",
+    "checkpoint": "repository_frozen_answer_checkpoint",
+    "prompt_version": "repository_evidence_aware_answer_prompt",
+    "thinking": true,
+    "reasoning_effort": "medium",
+    "context_length_tokens": 32768,
+    "max_output_tokens": 4096,
+    "memory_only_token_cap": null,
+    "temperature": 0.0,
+    "seed": 42,
+    "dtype": "bfloat16",
+    "tensor_parallel_size": 1,
+    "gpu_memory_utilization": 0.9,
+    "max_images_per_request": 20,
+    "max_pixels_per_image": 1003520,
+    "response_policy": "Return only a concise final answer while following existing dataset and category constraints.",
+    "retry_fallback": {
+      "trigger": [
+        "empty_response",
+        "finish_reason_length"
+      ],
+      "thinking": false,
+      "max_output_tokens": 256,
+      "temperature": 0.0,
+      "seed": 42
+    }
+  },
+  "prompt_augmentations": {
+    "metadata_event_time_previous_state_source_image_ids": false,
+    "merged_original_round_evidence": true,
+    "metadata_and_evidence": false
+  },
+  "evidence": {
+    "status": "part_of_our_default_method",
+    "source": "original rounds related to each Top-10 retrieved memory item",
+    "processing": "resolve, merge, and deduplicate related rounds while preserving source order",
+    "answer_prompt_instruction": "Use the supplied original-round content as supporting evidence when answering."
+  },
+  "evaluation": {
+    "lexical_metrics": "existing_dataset_specific_metrics",
+    "judge_model": "existing_frozen_Llama-3.3_judge",
+    "judge_prompt": "existing_frozen_rubric",
+    "reuse_judge_cache": true,
+    "report_direct_mean": true,
+    "report_rounded_accuracy": true,
+    "rounded_positive_threshold": 0.5
+  },
+  "explicit_non_defaults": {
+    "manager_doc_input_output_setting": false,
+    "memory_only_4096_token_cap": false,
+    "manager_write_encoder_gme": false,
+    "metadata_augmentation": false,
+    "no_evidence_ablation": false,
+    "original_evidence_augmentation": true
+  }
+}

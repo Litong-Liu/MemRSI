@@ -1,0 +1,56 @@
+{
+  "schema_version": "learning-harness-qwen-evolution-round-v1",
+  "round": 4,
+  "status": "IMPLEMENTED_PENDING_EXACT10",
+  "proposal_sha256": "670d47d04f32dbae646ecdedb8c1bcecf8d176890ee9833adf4c8edc32f45d2b",
+  "modification": {
+    "name": "chunked_local_loao_with_group_centered_trajectory_fallback",
+    "granularity": "chunked_session",
+    "session_chunk_turns": 5,
+    "stateful_across_chunks": true,
+    "credit_assignment": "loao_group_fallback_v1",
+    "local_credit": "bounded group-centered trace-native LOAO",
+    "fallback_credit": "group-centered final-trajectory GRPO advantage",
+    "fallback_scope": "missing strict actions, or all strict actions when the local group gate is inactive",
+    "extra_model_calls": 0
+  },
+  "fixed_training": {
+    "dataset": "MemGallery",
+    "episodes_jsonl": "benchmark/episodes/episodes_train15_grpo_session_hierarchical_v1.jsonl",
+    "episodes_sha256": "83d17cdc04e08056caf7b955886cb3478d5d1adb7f2a38efd57f61be8404657c",
+    "initializer": "artifacts/hf/MemWorld-manager-sft-grpo-mg",
+    "initializer_adapter_sha256": "6b8418b3e68134148e8fff1f9a26fd1608ad37db476451546c12398ccbc72bb5",
+    "optimizer_steps": 10,
+    "epochs": 1,
+    "ddp_world_size": 8,
+    "groups_per_step": 8,
+    "rollouts_per_group": 8,
+    "trajectories_per_step": 64,
+    "learning_rate": 0.00001,
+    "kl_beta": 0.03,
+    "temperature": 1.0,
+    "top_p": 1.0,
+    "seed": 42,
+    "max_prompt_tokens": 24576,
+    "max_output_tokens": 8192,
+    "prefix_cache_sha256": "6b6573485239d1568c8f287d7256e95d7b7c010dbb43959299bdce2ad0107736",
+    "schedule_sha256": "f04965840a4e4c6c6867c43799958c5695fb32b7031d826bdc955443a19641cd"
+  },
+  "execution": {
+    "policy_ddp_gpus": 8,
+    "vllm_rollout_gpus": 32,
+    "bf16_reward_scorer_gpus": 8,
+    "gme_sidecar_gpus": 8,
+    "total_h200_gpus": 56,
+    "vllm_continuous_batching": true,
+    "adapter_sync_after_every_optimizer_step": true,
+    "fixed_harness_control": false
+  },
+  "formal_retention_frontier": {
+    "source": "Round 02 frozen MemGallery evaluation",
+    "judge_mean": 0.8591549,
+    "rounded_judge": 0.9154930,
+    "token_f1": 0.6888876,
+    "exact_match": 0.5093897
+  }
+}

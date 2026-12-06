@@ -1,0 +1,29 @@
+{
+  "schema_version": "learning-harness-qwen-proposal-receipt-v1",
+  "status": "ONE_VALID_PROPOSAL",
+  "model": "$FSX/train/models/Qwen3.5-9B",
+  "precision": "bfloat16",
+  "provider": "local-vllm-0.23.0",
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "seed": 42,
+  "full_analysis": {
+    "thinking": true,
+    "status": "CONTEXT_EXHAUSTED_WITH_REPETITION_NO_FINAL_OBJECT",
+    "raw_response_sha256": "d64cb0e481f243815a078bf052724666a70ccf622a809897ead221466f12068c"
+  },
+  "same_proposal_finalization": {
+    "thinking": false,
+    "prompt_tokens": 52130,
+    "output_tokens": 1118,
+    "finish_reason": "stop",
+    "raw_response_sha256": "22e0dc41e5b5c038247f1878c25fba9223fa392fc0791bcbd36207a36a1039cd",
+    "generated_proposal_sha256": "6642b20441a5f0d1b8ae506ded849689789c4ca4482757602c4bfea323fc655d"
+  },
+  "source_code_commit": "c7d5f56997131a7e16184f1a392b983cb9e74539",
+  "old_opus_round2_evidence_included": false,
+  "candidate_count": 1,
+  "portfolio_search": false,
+  "generated_artifact": "artifacts/learning_harness_evolution_qwen_v1/round_02/proposer/qwen35_bf16_v2_repair/proposal.json",
+  "note": "The tracked proposal preserves the generated causal hypothesis while making the executor-semantic invariant explicit; implementation reconciliation is recorded separately."
+}

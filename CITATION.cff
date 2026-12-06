@@ -1,0 +1,50 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the MemRSI paper."
+title: "MemRSI: Learning Self-Improving Memory Agents via Recursive Policy-Harness Evolution"
+type: software
+authors:
+  - family-names: Liu
+    given-names: Litong
+  - family-names: Wei
+    given-names: Tianxin
+  - family-names: Bei
+    given-names: Yuanchen
+  - family-names: Cheng
+    given-names: Sikai
+  - family-names: Ning
+    given-names: Xuying
+  - family-names: Li
+    given-names: Zihao
+  - family-names: Liu
+    given-names: Zhining
+  - family-names: Zou
+    given-names: Jiaru
+  - family-names: Wang
+    given-names: Haonan
+  - family-names: Yue
+    given-names: Zhenrui
+  - family-names: Fu
+    given-names: Dongqi
+  - family-names: Sun
+    given-names: Jianhui
+  - family-names: Ma
+    given-names: Haixu
+  - family-names: Zhang
+    given-names: Yao
+  - family-names: Wang
+    given-names: Qifei
+  - family-names: Li
+    given-names: Ruiyi
+  - family-names: Li
+    given-names: Serena
+  - family-names: Fan
+    given-names: Xiangjun
+  - family-names: Peng
+    given-names: Bo
+  - family-names: Li
+    given-names: Weiwei
+  - family-names: Zhang
+    given-names: Lizhu
+year: 2026
+url: "https://arxiv.org/abs/2611.36706"
+repository-code: "https://github.com/Litong-Liu/MemRSI"

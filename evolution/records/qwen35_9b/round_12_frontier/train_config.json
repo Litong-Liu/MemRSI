@@ -1,0 +1,152 @@
+{
+  "schema_version": "learning-harness-frontier-round-v1",
+  "round": 12,
+  "status": "IMPLEMENTATION_CONTRACT_BOUND_UNLAUNCHED",
+  "authority": {
+    "proposal": "artifacts/learning_harness_evolution_qwen_v1/round_12_frontier/proposer/qwen35_bf16_v4_reconciled_ordered_prefix_path/proposal.json",
+    "proposal_sha256": "fb2d4d3bb503fc6219de54617704f566451d50125e98420fe673761269080d0a",
+    "proposal_receipt_sha256": "15ea79aa28cb31cf629384b7bf1502310ba89daa41637bbf9f8faa003fbfd923",
+    "implementation_reconciliation": "experiments/learning_harness_evolution_qwen_v1/round_12_frontier/implementation_reconciliation.md",
+    "implementation_reconciliation_sha256": "c1c015b8cc6776e84387fa9d4cfeb45520208abba0a8e033bb3e289992a5f229",
+    "implementation_reconciliation_commit": "c131651b45e8d9636de767d42662d9c2d5e38434",
+    "implementation_reconciliation_tree": "ee7b83599e0fdb31ea27f6e87d0f60ea3df9c9ac"
+  },
+  "parent_frontier": {
+    "round": 9,
+    "checkpoint": "artifacts/learning_harness_evolution_qwen_v1/round_09_frontier/runs/frontier_r6_support_confined_variance_control_exact10_20261027T120134Z/runtime/training/step-10-final",
+    "adapter_sha256": "fd457dadafce39f1ec2add8b692800b20fc2fd085bad19b5e9693476459892e8",
+    "formal_judge_mean": 0.8802816901408451,
+    "policy_initializer": "exact_same_round09_checkpoint",
+    "kl_reference": "exact_same_round09_checkpoint",
+    "round_10_rejected_as_parent": true,
+    "round_11_rejected_as_parent": true
+  },
+  "proposal": {
+    "model": "Qwen3.5-9B",
+    "precision": "bfloat16",
+    "title": "Fixed-Order Canonical Ordered-Prefix Omission Path Credit",
+    "credit_assignment": "fixed_order_canonical_ordered_prefix_omission_path_v3",
+    "candidate_count": 1,
+    "portfolio_search": false
+  },
+  "modification": {
+    "granularity": "session",
+    "retained_router": "round09_adaptive_segments_support_confined_variance_control",
+    "component_order": "existing_executor_action_index_order",
+    "fixed_qa_support": "sorted_union_of_singleton_provenance_eligible_qa_ids",
+    "path": "cumulative_ordered_prefix_omission_from_exact_prestate",
+    "path_increment": "p_i_t=D_t-D_t_minus_1",
+    "path_conservation_tolerance": 1e-12,
+    "centered_contrast_activation_threshold_exclusive": 1e-06,
+    "routed_weight_activation_threshold_exclusive": 1e-06,
+    "candidate_and_baseline_mass_tolerance": 0.0001,
+    "token_mass_tolerance": 1e-08,
+    "whole_component_budget_fallback_only": true,
+    "structural_failures_abort_before_optimizer_step": true,
+    "post_adjustment_clipping": false,
+    "post_router_perturbation": false,
+    "stop_gradient_metadata": true
+  },
+  "budgets": {
+    "singleton_max_scorer_calls_per_rollout": 4,
+    "singleton_max_answer_qa_calls_per_rollout": 16,
+    "additional_ordered_prefix_max_scorer_calls_per_rollout": 4,
+    "additional_ordered_prefix_max_answer_qa_calls_per_rollout": 64,
+    "total_max_scorer_calls_per_rollout": 8,
+    "total_max_answer_qa_calls_per_rollout": 80
+  },
+  "training": {
+    "learning_rate": 1e-06,
+    "learning_rate_cap": 1e-06,
+    "parent_frontier_learning_rate": 1e-06,
+    "optimizer_steps": 10,
+    "ddp_world_size": 8,
+    "groups_per_step": 8,
+    "rollouts_per_group": 8,
+    "trajectories_per_step": 64,
+    "seed": 42,
+    "total_h200_gpus": 56,
+    "rollout_workers": 32,
+    "rollout_tensor_parallel_size": 1,
+    "rollout_backend": "vllm_dynamic_continuous_batching",
+    "rollout_sync": "initializer_ack32_plus_every_successful_optimizer_update_ack32_including_step10",
+    "launcher": "slurm/launch_learning_harness_qwen_frontier_r12_exact10_vllm32.sh",
+    "post_run_validator": "slurm/validate_learning_harness_qwen_frontier_r12_run.sh"
+  },
+  "topology": {
+    "allocation_count": 7,
+    "rollout": {
+      "allocations": 4,
+      "nodes": 4,
+      "gpus": 32,
+      "workers": 32
+    },
+    "trainer": {
+      "allocations": 1,
+      "nodes": 1,
+      "gpus": 8,
+      "ranks": 8
+    },
+    "reward_scorer": {
+      "allocations": 1,
+      "nodes": 1,
+      "gpus": 8,
+      "workers": 8
+    },
+    "gme_sidecar": {
+      "allocations": 1,
+      "nodes": 1,
+      "gpus": 8,
+      "workers": 8
+    }
+  },
+  "prefix_cache": {
+    "mode": "reuse_exact_r9_bound_content_cache_after_binding_validation",
+    "cache": "artifacts/learning_harness_evolution_qwen_v1/round_10_frontier/runs/frontier_r9_per_qa_sign_coherence_exact10_20261027T143245Z/runtime/prefix_cache/exact80_prefix_cache.json",
+    "cache_sha256": "21269c5d7a97f25f451f06178fc4375463459eb96a5723a47d9472c76a146e4d",
+    "manifest": "artifacts/learning_harness_evolution_qwen_v1/round_10_frontier/runs/frontier_r9_per_qa_sign_coherence_exact10_20261027T143245Z/runtime/prefix_cache/exact80_prefix_cache.manifest.json",
+    "manifest_sha256": "7cf8e145a939f0a1acfe2fe70edb6c05021b4f85447d175ae466c513910be919",
+    "binding_sha256": "8998b498e09ddf4a0d169a45aff56d62c60a20d2b00f72a0d1a8aefe4a3cfe95",
+    "initializer_adapter_sha256": "fd457dadafce39f1ec2add8b692800b20fc2fd085bad19b5e9693476459892e8",
+    "short_schedule_sha256": "f04965840a4e4c6c6867c43799958c5695fb32b7031d826bdc955443a19641cd",
+    "expected_key_count": 80,
+    "generation_backend": "vllm-0.23-openai-tp1-continuous",
+    "source_code_root": "$FSX/MMT-R1-learning-harness-qwen-r5-prefix-source",
+    "source_commit": "b467c1f687f6db05f402c9f5391594967dd941d3",
+    "source_tree": "107523a37954d37038ff0517eb5b4a3963579588"
+  },
+  "frozen_runtime": {
+    "episodes": "benchmark/episodes/episodes_train15_grpo_session_hierarchical_v1.jsonl",
+    "episodes_sha256": "83d17cdc04e08056caf7b955886cb3478d5d1adb7f2a38efd57f61be8404657c",
+    "manager_prompt_version": "original",
+    "reward_version": "r3",
+    "reward_scorer_manifest_sha256": "d071258e9b16be8624dc2982b7ea53c4ba337d6be65a27ea837f0346cf3de1d0",
+    "base_model_integrity_manifest_sha256": "d6da07f9f3f90559280031500f39a844c0b963c98f5ac22a3e67f0678e0729b4",
+    "gme_overlay_manifest_sha256": "d92f65031267f00a8bd224bde563661f89fb871e4536de2d81ff1d4d9cc38783"
+  },
+  "launch_contract": {
+    "expected_launch_token": "CONFIRMED_LHE_QWEN_FRONTIER_R12_EXACT10",
+    "lhe_jobs_order": "rollout0,rollout1,rollout2,rollout3,trainer,scorer,gme",
+    "tracked_tree_must_be_clean": true,
+    "all_allocations_must_be_running": true,
+    "prelaunch_gpu_probe": "exactly_8_visible_H200_each_free_mib_ge_120000_utilization_le_5_uncorrected_volatile_ecc_zero",
+    "output_directory_must_not_exist": true,
+    "latest_success_pointer_written_only_after_validator": true
+  },
+  "post_run_validation": {
+    "status_complete": true,
+    "exact_optimizer_steps": 10,
+    "exact_topology_gpus": 56,
+    "sync_receipts_required": "steps_0000_through_0010_each_ack32",
+    "final_sync_must_match_final_checkpoint": true,
+    "final_checkpoint_policy": "unique_epoch_end_only",
+    "lineage_must_match_launch_contract": true
+  },
+  "retention": {
+    "primary_metric": "frozen_426_example_judge_mean",
+    "strictly_greater_than": 0.8802816901408451,
+    "rejected_candidates_never_parent_next_round": true,
+    "round_13_parent_if_promoted": "round_12",
+    "round_13_parent_if_not_promoted": "round_09"
+  }
+}

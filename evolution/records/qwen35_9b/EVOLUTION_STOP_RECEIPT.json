@@ -1,0 +1,18 @@
+{
+  "schema_version": "learning-harness-evolution-stop-v1",
+  "status": "STOPPED_AFTER_REQUESTED_FINAL_EVALUATION",
+  "stopped_at_utc": "2026-10-27T21:38:40Z",
+  "last_trained_round": 12,
+  "last_formally_evaluated_round": 12,
+  "last_candidate_decision": "REJECT",
+  "sole_retained_frontier_round": 9,
+  "sole_frontier_adapter_sha256": "fd457dadafce39f1ec2add8b692800b20fc2fd085bad19b5e9693476459892e8",
+  "sole_frontier_judge_mean": 0.8802816901408451,
+  "next_round": null,
+  "r13_proposal_created": false,
+  "r13_training_launched": false,
+  "next_work": [
+    "cross-dataset evaluation of Round 09 and Round 12",
+    "ordered transfer of retained frontier mechanisms to Qwen3.8-27B"
+  ]
+}

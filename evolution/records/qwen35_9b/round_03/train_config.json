@@ -1,0 +1,56 @@
+{
+  "schema_version": "learning-harness-qwen-evolution-round-v1",
+  "round": 3,
+  "status": "COMPLETE_NOT_RETAINED",
+  "proposal_source": {
+    "model": "Qwen3.5-9B",
+    "proposal_sha256": "4ffcbef9afc18522d458bf212239084e8e685f1e2e6b5aa81fba327bbe03ffd8",
+    "single_proposal_only": true
+  },
+  "modification": {
+    "name": "bounded_stateful_chunked_session_with_trace_native_loao",
+    "granularity": "chunked_session",
+    "session_chunk_turns": 5,
+    "stateful_across_chunks": true,
+    "final_reward": "unchanged_full_session_reward",
+    "credit_assignment": "loao_action_v1",
+    "counterfactual_boundary": "same_post_chunk_state",
+    "group_centering_scope": "all_scored_actions_across_all_chunks_in_one_G8_trajectory_group",
+    "max_ablations_per_chunk_decision": 4,
+    "max_answer_qa_calls_per_chunk_decision": 16,
+    "min_scored_actions": 4,
+    "min_scored_fraction": 0.3,
+    "advantage_clip": 3.0,
+    "zero_variance_epsilon": 0.000001
+  },
+  "fixed_training": {
+    "dataset": "MemGallery",
+    "episodes_jsonl": "benchmark/episodes/episodes_train15_grpo_session_hierarchical_v1.jsonl",
+    "episodes_sha256": "83d17cdc04e08056caf7b955886cb3478d5d1adb7f2a38efd57f61be8404657c",
+    "initializer": "artifacts/hf/MemWorld-manager-sft-grpo-mg",
+    "initializer_adapter_sha256": "6b8418b3e68134148e8fff1f9a26fd1608ad37db476451546c12398ccbc72bb5",
+    "optimizer_steps": 10,
+    "epochs": 1,
+    "ddp_world_size": 8,
+    "groups_per_step": 8,
+    "rollouts_per_group": 8,
+    "trajectories_per_step": 64,
+    "learning_rate": 0.00001,
+    "kl_beta": 0.03,
+    "temperature": 1.0,
+    "top_p": 1.0,
+    "seed": 42,
+    "max_prompt_tokens": 24576,
+    "max_output_tokens": 8192,
+    "prefix_cache_sha256": "6b6573485239d1568c8f287d7256e95d7b7c010dbb43959299bdce2ad0107736",
+    "schedule_sha256": "f04965840a4e4c6c6867c43799958c5695fb32b7031d826bdc955443a19641cd"
+  },
+  "generation_and_scoring": {
+    "policy_rollout": "32 persistent TP1 vLLM servers with continuous batching",
+    "on_policy_sync": "one content-addressed adapter sync per optimizer step; no policy update between chunks",
+    "answer_reward_scorer": "8 independent Qwen3.5-9B BF16 vLLM servers",
+    "retrieval_encoder": "8 independent GME 4.51 sidecars",
+    "total_h200_gpus": 56,
+    "fixed_harness_control": false
+  }
+}

@@ -1,0 +1,25 @@
+# Runtime for bank construction, answering, judging, SFT, and SC-GRPO.
+# Python 3.12, CUDA 12.8; these are the versions used for the paper's runs.
+torch==2.11.0
+transformers==5.8.0
+vllm==0.23.0
+peft==0.18.1
+accelerate==1.14.0
+safetensors==0.8.0
+tokenizers==0.22.2
+huggingface_hub==1.20.1
+flash-linear-attention==0.5.1
+causal-conv1d==1.6.1
+qwen-vl-utils==0.0.14
+numpy==2.3.5
+pillow==12.3.0
+langchain-core==1.4.8
+openai==2.44.0
+PyYAML==6.0.3
+regex
+requests==2.34.2
+tqdm
+nltk==3.9.4
+boto3==1.43.103
+botocore==1.43.103
+pytest

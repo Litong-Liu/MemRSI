@@ -1,0 +1,47 @@
+{
+  "schema_version": "learning-harness-frontier-round-v1",
+  "round": 3,
+  "status": "READY_TO_LAUNCH",
+  "parent_frontier": {
+    "round": 2,
+    "checkpoint": "artifacts/learning_harness_evolution_qwen_v1/round_02/runs/action_loao_exact10_20261025T205423Z/runtime/training/step-10-final",
+    "adapter_sha256": "bef04d38b383c3ed380fa43f10998ca6d18102d4292c7fce7fd963eedd1004c8",
+    "formal_judge_mean": 0.8591549295774648
+  },
+  "proposal_reuse": {
+    "source": "experiments/learning_harness_evolution_qwen_v1/round_03/proposal.json",
+    "proposal_sha256": "4ffcbef9afc18522d458bf212239084e8e685f1e2e6b5aa81fba327bbe03ffd8",
+    "reason": "The diagnosis and proposal consumed the Round-02 report; only the historical training initializer was incorrect."
+  },
+  "modification": {
+    "name": "bounded_stateful_chunked_session_with_trace_native_loao",
+    "granularity": "chunked_session",
+    "session_chunk_turns": 5,
+    "stateful_across_chunks": true,
+    "credit_assignment": "loao_action_v1"
+  },
+  "training": {
+    "policy_initializer": "parent_frontier",
+    "kl_reference": "parent_frontier",
+    "learning_rate": 0.000002,
+    "learning_rate_cap": 0.000002,
+    "parent_frontier_learning_rate": 0.00001,
+    "learning_rate_policy": "positive_non_increasing_capped",
+    "optimizer_steps": 10,
+    "ddp_world_size": 8,
+    "groups_per_step": 8,
+    "rollouts_per_group": 8,
+    "trajectories_per_step": 64,
+    "seed": 42,
+    "prefix_cache_mode": "vllm_build_from_parent_frontier",
+    "prefix_cache_sha256": null,
+    "prefix_cache_status": "PENDING_RUN",
+    "schedule_sha256": "f04965840a4e4c6c6867c43799958c5695fb32b7031d826bdc955443a19641cd"
+  },
+  "promotion": {
+    "formal_examples": 426,
+    "primary_metric": "judge_mean",
+    "parent_value": 0.8591549295774648,
+    "on_reject": "retain_round_02_and_analyze_round_02_again"
+  }
+}

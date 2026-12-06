@@ -1,0 +1,18 @@
+{
+  "title": "Session-Level Final-State Anchored Action Credit",
+  "hypothesis": "The Round-03 regression occurred because chunking introduced temporally local credit signals that optimized lexical overlap rather than final session utility. Anchoring all action advantages to the single final session reward reduces noisy local updates and aligns the gradient with the frozen formal evaluation metric.",
+  "measured_bottleneck": "Round-03 increased local-credit coverage and secondary lexical metrics but reduced the frozen primary judge mean by 0.01056 versus the Round-02 frontier.",
+  "algorithm": "Conserve each group-centered final-session trajectory advantage as the total action-credit mass. Use exact-replay final-state LOAO marginals only to route that fixed mass among eligible action spans; mask unscored or invalid actions.",
+  "temporal_granularity": "session",
+  "credit_assignment": "final_state_anchored_loao_v1",
+  "correctness_invariants": "The manager prompt, visible action schema, executor semantics, reward definition and weights, scorer, retrieval, dataset, exact episode order, seed, initializer, KL reference, and frozen formal evaluation are unchanged.",
+  "implementation_plan": "Use one whole-session decision per trajectory. Compute the ordinary final-reward GRPO advantage A_t and final-state exact-replay LOAO marginals m_i. Standardize marginals within each trajectory, route positive A_t over positive standardized marginals and negative A_t over negative standardized marginals, then enforce exact per-trajectory mass conservation.",
+  "cli_contract": "Use --granularity session and --credit_assignment final_state_anchored_loao_v1 from the Round-02 policy and KL-reference checkpoint at learning rate 2e-6 for exactly ten optimizer steps.",
+  "prelaunch_tests": "Check one decision per trajectory, finite scores and routed advantages, exact masking, and sum_i adv_i = A_t within 1e-4.",
+  "runtime_activation_gate": "Before every optimizer mutation require active groups, scored actions, nonzero routed policy-gradient mass, exact trace reconstruction, finite gradients, and token/action mass conservation.",
+  "logging_contract": "Log active and inactive trajectories, scored and routed actions, directional and uniform routing counts, counterfactual calls, absolute trajectory and routed mass, conservation residual, gradient mass, reward, F1, KL, entropy proxy, operation counts, and truncation.",
+  "extra_cost": "No extra policy rollouts or scorer calls versus Round-02; reuse the same bounded maximum of four action ablations and sixteen answer-QA calls per trajectory.",
+  "ten_step_success_criteria": "Complete exactly ten optimizer steps with active action credit in at least five steps, nonzero routed mass, finite objective metrics, and session-level granularity.",
+  "risks_and_guards": "Sparse trajectories may have too few scored actions; route uniformly when fewer than four are eligible or directional weights tie, mask trajectories with no eligible actions, cap learning rate at 2e-6, and retain Round-02 unless frozen judge mean improves.",
+  "next_round_if_retained": "If retained, evolve a bounded mix of final-session anchored credit and causally selected intermediate boundaries without changing the frozen formal harness."
+}

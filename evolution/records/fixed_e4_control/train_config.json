@@ -1,0 +1,49 @@
+{
+  "schema_version": "fixed-e4-from-sft-control-v1",
+  "status": "READY_CONTINUOUS_104",
+  "model": "Qwen3.5-9B",
+  "dataset": "Mem-Gallery",
+  "seed": 42,
+  "initializer": {
+    "kind": "SFT",
+    "path": "$FSX/MMT-R1/checkpoints/MemWorld-manager-sft",
+    "adapter_sha256": "7fa996f28e8146243149250aa91504b83cae132053de7e52f9235facc0a69dd4"
+  },
+  "learning_harness": {
+    "policy": "fixed_for_entire_control",
+    "granularity": "session",
+    "credit_assignment": "final_state_anchored_loao_v1_with_support_confined_variance_control",
+    "boundary_operations": ["UPDATE", "DELETE"],
+    "directional_support": "sign_matched_standardized_exact_replay_marginals",
+    "hard_zero_outside_support": true,
+    "trajectory_advantage_mass_conserved": true,
+    "max_ablations_per_rollout": 4,
+    "max_answer_qa_calls_per_rollout": 16
+  },
+  "training": {
+    "max_optimizer_steps": 104,
+    "checkpoint_milestones": [32, 64, 104],
+    "learning_rate": 0.00001,
+    "beta": 0.03,
+    "groups_per_step": 8,
+    "rollouts_per_group": 8,
+    "trajectories_per_step": 64,
+    "ddp_world_size": 8,
+    "rollout_workers": 32,
+    "total_h200_gpus": 56,
+    "rollout_backend": "vllm_dynamic_continuous_batching",
+    "prefix_cache": "sealed_per_dynamic_prefix_epoch",
+    "prefix_refresh": "latest_policy_every_10_optimizer_steps",
+    "prefix_epoch_steps": 10,
+    "prefix_epoch_count": 11,
+    "evaluation_milestones": [32, 64, 104]
+  },
+  "controls": {
+    "single_seed": true,
+    "reward_scorer": "frozen_Qwen3.5-9B_BF16",
+    "manager_write_encoder": "Qwen3-VL-Embedding-2B",
+    "formal_retrieval": "GME_cosine_Top10_with_source_round_evidence",
+    "formal_answer": "Qwen3.5-9B_BF16_thinking_medium",
+    "formal_judge": "frozen_Llama-3.3"
+  }
+}

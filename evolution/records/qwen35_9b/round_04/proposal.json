@@ -1,0 +1,24 @@
+{
+  "title": "Chunked Group-Centered Advantage Routing with LOAO Fallback",
+  "hypothesis": "Assigning the group-centered trajectory advantage to actions lacking usable local LOAO credit improves credit density without additional scorer calls.",
+  "measured_bottleneck": "Round 03 masked 52.62% of emitted strict actions and left 12/80 groups locally inactive despite stateful chunking.",
+  "algorithm": "Stateful five-turn chunks with local LOAO credit and group-centered trajectory fallback",
+  "temporal_granularity": "chunked_session",
+  "credit_assignment": "loao_action_v1 + group_centered_fallback",
+  "implementation_plan": [
+    "Preserve an available bounded group-centered LOAO action advantage.",
+    "For an action without usable local credit, route its rollout's ordinary group-centered GRPO trajectory advantage.",
+    "When the local LOAO group gate is inactive, route the trajectory fallback to every strict action in that group.",
+    "Project one conserved advantage unit per strict action to its tokens and normalize by all routed strict actions."
+  ],
+  "fixed_contract": "Same initializer, exact-80 schedule, prefix cache, reward, seed, optimizer, sampling, stateful chunk executor, and frozen formal evaluation as Round 03.",
+  "extra_model_call_cost": 0,
+  "proposal_source": {
+    "model": "Qwen3.5-9B",
+    "precision": "bfloat16",
+    "thinking": false,
+    "temperature": 0.0,
+    "single_valid_proposal": true,
+    "proposal_sha256": "670d47d04f32dbae646ecdedb8c1bcecf8d176890ee9833adf4c8edc32f45d2b"
+  }
+}

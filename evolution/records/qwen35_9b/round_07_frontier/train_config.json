@@ -1,0 +1,77 @@
+{
+  "schema_version": "learning-harness-frontier-round-v1",
+  "round": 7,
+  "status": "COMPLETE_REJECTED",
+  "parent_frontier": {
+    "round": 6,
+    "checkpoint": "artifacts/learning_harness_evolution_qwen_v1/round_06_frontier/runs/frontier_r4_adaptive_boundaries_loao_exact10_20261027T060400Z/runtime/training/step-10-final",
+    "adapter_sha256": "5e7512413c66cd0e5d9c8243adb770fa7519793e6b5bcea27074c90d42d2a413",
+    "formal_judge_mean": 0.8720657276995305
+  },
+  "proposal": {
+    "model": "Qwen3.5-9B",
+    "precision": "bfloat16",
+    "thinking": false,
+    "title": "Operation-Triggered Segment Mass Partitioning for Adaptive Boundaries",
+    "artifact": "artifacts/learning_harness_evolution_qwen_v1/round_07_frontier/proposer/qwen35_bf16_v1/proposal.json",
+    "raw_proposal_sha256": "7fb3bd9b30eba61fa37991794cb629258636fd5984b0fd541400ea4788bf4bf2",
+    "candidate_count": 1,
+    "portfolio_search": false
+  },
+  "modification": {
+    "granularity": "session",
+    "credit_assignment": "final_state_anchored_loao_v1_with_density_aware_adaptive_boundaries",
+    "boundary_operations": [
+      "UPDATE",
+      "DELETE"
+    ],
+    "segment_mass_allocation": "proportional_to_scored_action_count",
+    "within_segment_routing": "round06_final_state_anchored_directional_loao",
+    "trajectory_advantage_mass_conserved": true,
+    "unscored_actions_masked": true,
+    "counterfactual_selection_strategy": "evidence_priority_v1",
+    "max_ablations_per_trajectory": 4,
+    "max_answer_qa_calls_per_trajectory": 16,
+    "reward_change": false,
+    "extra_model_calls": 0
+  },
+  "training": {
+    "policy_initializer": "parent_frontier",
+    "kl_reference": "parent_frontier",
+    "learning_rate": 0.000001,
+    "learning_rate_cap": 0.000001,
+    "optimizer_steps": 10,
+    "ddp_world_size": 8,
+    "groups_per_step": 8,
+    "rollouts_per_group": 8,
+    "trajectories_per_step": 64,
+    "seed": 42,
+    "total_h200_gpus": 56
+  },
+  "prefix_cache": {
+    "mode": "rebuild_content_bound_exact80_with_vllm",
+    "initializer_adapter_sha256": "5e7512413c66cd0e5d9c8243adb770fa7519793e6b5bcea27074c90d42d2a413",
+    "short_schedule_sha256": "f04965840a4e4c6c6867c43799958c5695fb32b7031d826bdc955443a19641cd",
+    "expected_key_count": 80
+  },
+  "prelaunch_validation": {
+    "router_tests_passed": 20,
+    "combined_relevant_tests_passed": 29,
+    "randomized_conservation_cases_passed": 1000,
+    "git_diff_check_passed": true
+  },
+  "retention": {
+    "primary_metric": "frozen_426_example_judge_mean",
+    "strictly_greater_than": 0.8720657276995305,
+    "rejected_candidates_never_parent_next_round": true
+  },
+  "outcome": {
+    "training_run": "artifacts/learning_harness_evolution_qwen_v1/round_07_frontier/runs/frontier_r6_density_aware_adaptive_boundaries_loao_exact10_20261027T074758Z",
+    "optimizer_steps": 10,
+    "candidate_adapter_sha256": "4a3ad0f79182199afab218288bcdbac229d5d5750dbbe7f9880c5037a8a3a000",
+    "formal_judge_mean": 0.8356807511737089,
+    "formal_primary_delta": -0.03638497652582162,
+    "decision": "REJECT",
+    "retained_frontier_round": 6
+  }
+}

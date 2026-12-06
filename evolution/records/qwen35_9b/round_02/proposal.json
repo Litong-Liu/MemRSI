@@ -1,0 +1,18 @@
+{
+  "title": "Switch Action-Credit Estimator from Strict-JSON to Lenient-JSON with Fallback",
+  "hypothesis": "The action-credit channel failed because leave_one_action_out_banks invoked parse_manager_batch_strict, which rejected manager completions that the online executor had accepted. Making counterfactual intervention consume the accepted action semantics should activate the policy-gradient signal.",
+  "measured_bottleneck": "Zero scored actions (0/16 groups) and zero credit-pair rows because counterfactual construction rejected every rollout, leaving the loao_action_v1 gate closed.",
+  "algorithm": "GRPO with Provenance-Filtered LOAO Action Credit (Modified Estimator)",
+  "temporal_granularity": "strict_action_object",
+  "credit_assignment": "provenance_filtered_loao_action_v1_lenient",
+  "correctness_invariants": "The policy prompt, visible action schema, executor semantics, reward, evaluation harness, data/order/seed, initializer, and exact prefix cache remain unchanged.",
+  "implementation_plan": "Replace strict post-hoc completion rejection in the LOAO counterfactual path with replay of the action semantics accepted by the online executor; retain fail-closed bank reconstruction and action/token alignment checks.",
+  "cli_contract": "No manager-facing CLI change; run from the same initializer, schedule, reward, and exact prefix cache.",
+  "prelaunch_tests": "Prove that an online-accepted completion yields a reconstructable full bank and finite leave-one-action-out banks, including a completion that strict post-hoc parsing rejects.",
+  "runtime_activation_gate": "Before the first optimizer mutation, require at least one active group, finite action advantages, scored actions, and non-zero routed action-policy-gradient mass.",
+  "logging_contract": "Log active groups, scored action count/fraction, skip reasons, counterfactual calls, action advantage mass, and action/token routing.",
+  "extra_cost": "No additional policy rollout; bounded counterfactual bank replay and QA scoring dominate the incremental cost.",
+  "ten_step_success_criteria": "Complete exactly 10 optimizer steps; activate action credit in at least five steps; produce non-zero scored actions and action-policy-gradient mass; keep all objective metrics finite.",
+  "risks_and_guards": "Permissive parsing can alter semantics. Guard by requiring counterfactual full-bank reconstruction to match the online post-state exactly and mask any action without exact token correspondence.",
+  "next_round_if_retained": "Evolve temporal granularity by mixing session-level rollouts with bounded chunk/action-local credit while retaining the validated action estimator."
+}

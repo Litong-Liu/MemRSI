@@ -1,0 +1,1385 @@
+{
+ "bench": "memlens",
+ "source": "xiyuRenBill/MEMLENS@afa101a dataset_32k.json (agent_subset_195)",
+ "dialogues": {
+  "memlens_q_00a973a8": {
+   "sessions": 17,
+   "rounds": 70,
+   "images": 6,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_024961ac": {
+   "sessions": 12,
+   "rounds": 57,
+   "images": 12,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_028cb832": {
+   "sessions": 14,
+   "rounds": 66,
+   "images": 10,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_03d58dee": {
+   "sessions": 14,
+   "rounds": 63,
+   "images": 13,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_05f57ed4": {
+   "sessions": 12,
+   "rounds": 70,
+   "images": 12,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_05f7853e": {
+   "sessions": 12,
+   "rounds": 68,
+   "images": 12,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_074e3103": {
+   "sessions": 14,
+   "rounds": 66,
+   "images": 15,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_07ca983d": {
+   "sessions": 14,
+   "rounds": 73,
+   "images": 13,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_07d12dcf": {
+   "sessions": 12,
+   "rounds": 59,
+   "images": 14,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_08d8ba30": {
+   "sessions": 14,
+   "rounds": 67,
+   "images": 13,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_08f3555d": {
+   "sessions": 12,
+   "rounds": 64,
+   "images": 11,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_0986c7c7": {
+   "sessions": 13,
+   "rounds": 69,
+   "images": 13,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_0986fe11": {
+   "sessions": 12,
+   "rounds": 56,
+   "images": 14,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_0afd5222": {
+   "sessions": 12,
+   "rounds": 67,
+   "images": 12,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_0b6baa25": {
+   "sessions": 13,
+   "rounds": 72,
+   "images": 12,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_0cd1cef6": {
+   "sessions": 17,
+   "rounds": 73,
+   "images": 7,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_0cddb1de": {
+   "sessions": 12,
+   "rounds": 70,
+   "images": 13,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_0e27c4d1": {
+   "sessions": 13,
+   "rounds": 64,
+   "images": 13,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_0ed58824": {
+   "sessions": 12,
+   "rounds": 56,
+   "images": 10,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_0fa108bc": {
+   "sessions": 15,
+   "rounds": 64,
+   "images": 12,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_0fd9b6fb": {
+   "sessions": 21,
+   "rounds": 80,
+   "images": 7,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_0fdafad6": {
+   "sessions": 19,
+   "rounds": 78,
+   "images": 16,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_106ea4de": {
+   "sessions": 13,
+   "rounds": 58,
+   "images": 12,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_1190c2a7": {
+   "sessions": 11,
+   "rounds": 58,
+   "images": 11,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_1263112e": {
+   "sessions": 13,
+   "rounds": 75,
+   "images": 13,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_12ba35ff": {
+   "sessions": 13,
+   "rounds": 70,
+   "images": 13,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_12fd9b95": {
+   "sessions": 13,
+   "rounds": 56,
+   "images": 11,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_1463b2d7": {
+   "sessions": 14,
+   "rounds": 69,
+   "images": 12,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_1aa9faef": {
+   "sessions": 11,
+   "rounds": 73,
+   "images": 12,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_1cde3904": {
+   "sessions": 11,
+   "rounds": 60,
+   "images": 14,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_1d99a36c": {
+   "sessions": 12,
+   "rounds": 62,
+   "images": 18,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_1ea0abb3": {
+   "sessions": 10,
+   "rounds": 57,
+   "images": 16,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_22dd96dd": {
+   "sessions": 11,
+   "rounds": 61,
+   "images": 16,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_2461c4b9": {
+   "sessions": 16,
+   "rounds": 62,
+   "images": 18,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_27d4aa26": {
+   "sessions": 14,
+   "rounds": 65,
+   "images": 14,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_2bd16bc5": {
+   "sessions": 13,
+   "rounds": 66,
+   "images": 13,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_2c50e60e": {
+   "sessions": 12,
+   "rounds": 60,
+   "images": 12,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_2dbd6082": {
+   "sessions": 11,
+   "rounds": 60,
+   "images": 11,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_2dcbc8f1": {
+   "sessions": 12,
+   "rounds": 66,
+   "images": 10,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_2e8b04f3": {
+   "sessions": 13,
+   "rounds": 60,
+   "images": 13,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_3014aaea": {
+   "sessions": 13,
+   "rounds": 58,
+   "images": 11,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_325c796e": {
+   "sessions": 15,
+   "rounds": 64,
+   "images": 12,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_34f9d452": {
+   "sessions": 12,
+   "rounds": 68,
+   "images": 12,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_36466882": {
+   "sessions": 13,
+   "rounds": 64,
+   "images": 15,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_370adf83": {
+   "sessions": 13,
+   "rounds": 66,
+   "images": 12,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_3714b35c": {
+   "sessions": 13,
+   "rounds": 66,
+   "images": 14,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_393a44a1": {
+   "sessions": 15,
+   "rounds": 74,
+   "images": 15,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_3979618d": {
+   "sessions": 14,
+   "rounds": 64,
+   "images": 14,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_3b01c02a": {
+   "sessions": 19,
+   "rounds": 80,
+   "images": 8,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_3b99b9db": {
+   "sessions": 13,
+   "rounds": 71,
+   "images": 14,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_3d07d44f": {
+   "sessions": 12,
+   "rounds": 65,
+   "images": 12,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_3ddb3474": {
+   "sessions": 13,
+   "rounds": 68,
+   "images": 12,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_3f5ea67d": {
+   "sessions": 14,
+   "rounds": 67,
+   "images": 11,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_400d9bdb": {
+   "sessions": 13,
+   "rounds": 57,
+   "images": 15,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_40e70969": {
+   "sessions": 13,
+   "rounds": 64,
+   "images": 11,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_4106e113": {
+   "sessions": 12,
+   "rounds": 59,
+   "images": 12,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_433e58fb": {
+   "sessions": 14,
+   "rounds": 59,
+   "images": 13,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_44aa2e0b": {
+   "sessions": 12,
+   "rounds": 57,
+   "images": 16,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_45b3d468": {
+   "sessions": 10,
+   "rounds": 54,
+   "images": 13,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_49dd3bf4": {
+   "sessions": 12,
+   "rounds": 68,
+   "images": 12,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_4dd360f3": {
+   "sessions": 14,
+   "rounds": 66,
+   "images": 11,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_54f9aeb8": {
+   "sessions": 14,
+   "rounds": 74,
+   "images": 18,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_5546369a": {
+   "sessions": 11,
+   "rounds": 64,
+   "images": 13,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_564a657b": {
+   "sessions": 12,
+   "rounds": 62,
+   "images": 11,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_56d14162": {
+   "sessions": 17,
+   "rounds": 75,
+   "images": 10,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_57e538c9": {
+   "sessions": 12,
+   "rounds": 64,
+   "images": 11,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_59c5b96e": {
+   "sessions": 14,
+   "rounds": 67,
+   "images": 13,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_59f48999": {
+   "sessions": 13,
+   "rounds": 63,
+   "images": 16,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_5a6f18ab": {
+   "sessions": 15,
+   "rounds": 68,
+   "images": 12,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_5d6b22de": {
+   "sessions": 19,
+   "rounds": 73,
+   "images": 9,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_5fb81c29": {
+   "sessions": 12,
+   "rounds": 55,
+   "images": 13,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_600a79aa": {
+   "sessions": 10,
+   "rounds": 48,
+   "images": 13,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_61e6eccb": {
+   "sessions": 12,
+   "rounds": 66,
+   "images": 13,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_63e9a41b": {
+   "sessions": 15,
+   "rounds": 63,
+   "images": 13,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_6553f45a": {
+   "sessions": 11,
+   "rounds": 60,
+   "images": 9,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_66f9e815": {
+   "sessions": 10,
+   "rounds": 53,
+   "images": 12,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_672a27bb": {
+   "sessions": 11,
+   "rounds": 64,
+   "images": 15,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_67bdb167": {
+   "sessions": 22,
+   "rounds": 79,
+   "images": 10,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_686c4530": {
+   "sessions": 12,
+   "rounds": 63,
+   "images": 13,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_68b9bb79": {
+   "sessions": 11,
+   "rounds": 55,
+   "images": 12,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_6b2691de": {
+   "sessions": 12,
+   "rounds": 67,
+   "images": 15,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_6b4e6fff": {
+   "sessions": 18,
+   "rounds": 84,
+   "images": 9,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_6dcfdc3e": {
+   "sessions": 12,
+   "rounds": 61,
+   "images": 12,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_6e775ee8": {
+   "sessions": 11,
+   "rounds": 56,
+   "images": 12,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_6f66ecb3": {
+   "sessions": 11,
+   "rounds": 61,
+   "images": 16,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_70416533": {
+   "sessions": 15,
+   "rounds": 68,
+   "images": 14,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_71e2cf91": {
+   "sessions": 21,
+   "rounds": 78,
+   "images": 9,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_7237d32f": {
+   "sessions": 13,
+   "rounds": 55,
+   "images": 12,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_739c606c": {
+   "sessions": 18,
+   "rounds": 79,
+   "images": 7,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_74d3d577": {
+   "sessions": 13,
+   "rounds": 66,
+   "images": 12,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_7765fae0": {
+   "sessions": 14,
+   "rounds": 72,
+   "images": 17,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_78eb41e6": {
+   "sessions": 18,
+   "rounds": 72,
+   "images": 8,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_78f9ba09": {
+   "sessions": 14,
+   "rounds": 63,
+   "images": 15,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_79502999": {
+   "sessions": 13,
+   "rounds": 69,
+   "images": 12,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_799ab1ad": {
+   "sessions": 14,
+   "rounds": 63,
+   "images": 18,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_79aadfa1": {
+   "sessions": 21,
+   "rounds": 80,
+   "images": 7,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_7ab9dd2f": {
+   "sessions": 13,
+   "rounds": 67,
+   "images": 13,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_7b49d0b0": {
+   "sessions": 17,
+   "rounds": 76,
+   "images": 11,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_7c14354d": {
+   "sessions": 14,
+   "rounds": 73,
+   "images": 14,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_7da92883": {
+   "sessions": 19,
+   "rounds": 80,
+   "images": 10,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_7ef8e7ca": {
+   "sessions": 20,
+   "rounds": 84,
+   "images": 10,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_7fab27d5": {
+   "sessions": 12,
+   "rounds": 65,
+   "images": 12,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_829ee037": {
+   "sessions": 12,
+   "rounds": 65,
+   "images": 17,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_83004860": {
+   "sessions": 15,
+   "rounds": 65,
+   "images": 15,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_832fe658": {
+   "sessions": 12,
+   "rounds": 62,
+   "images": 15,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_8777e597": {
+   "sessions": 11,
+   "rounds": 61,
+   "images": 12,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_888692cd": {
+   "sessions": 13,
+   "rounds": 60,
+   "images": 12,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_8a87ce04": {
+   "sessions": 13,
+   "rounds": 57,
+   "images": 15,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_8cd53dd7": {
+   "sessions": 13,
+   "rounds": 61,
+   "images": 13,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_8d3db3bd": {
+   "sessions": 14,
+   "rounds": 63,
+   "images": 13,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_8de82b31": {
+   "sessions": 12,
+   "rounds": 61,
+   "images": 12,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_8f9b7871": {
+   "sessions": 15,
+   "rounds": 70,
+   "images": 14,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_92a2fe66": {
+   "sessions": 13,
+   "rounds": 58,
+   "images": 16,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_92ddb691": {
+   "sessions": 22,
+   "rounds": 80,
+   "images": 9,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_92df4ddc": {
+   "sessions": 12,
+   "rounds": 62,
+   "images": 15,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_92ecec7a": {
+   "sessions": 13,
+   "rounds": 64,
+   "images": 13,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_93703293": {
+   "sessions": 12,
+   "rounds": 62,
+   "images": 13,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_94d3b252": {
+   "sessions": 12,
+   "rounds": 65,
+   "images": 17,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_9525b78e": {
+   "sessions": 12,
+   "rounds": 59,
+   "images": 12,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_9de0e5b7": {
+   "sessions": 15,
+   "rounds": 65,
+   "images": 13,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_a0309268": {
+   "sessions": 12,
+   "rounds": 59,
+   "images": 16,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_a1364971": {
+   "sessions": 14,
+   "rounds": 62,
+   "images": 13,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_a1abfaae": {
+   "sessions": 10,
+   "rounds": 54,
+   "images": 12,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_a2af5270": {
+   "sessions": 11,
+   "rounds": 63,
+   "images": 13,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_a37b52c3": {
+   "sessions": 12,
+   "rounds": 69,
+   "images": 13,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_a6f8a16e": {
+   "sessions": 11,
+   "rounds": 55,
+   "images": 11,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_a702364c": {
+   "sessions": 16,
+   "rounds": 69,
+   "images": 16,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_a89dbb05": {
+   "sessions": 10,
+   "rounds": 61,
+   "images": 10,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_ab6ac34c": {
+   "sessions": 13,
+   "rounds": 63,
+   "images": 15,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_abcbee63": {
+   "sessions": 12,
+   "rounds": 82,
+   "images": 13,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_abe0e3fb": {
+   "sessions": 13,
+   "rounds": 64,
+   "images": 15,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_af3ea2aa": {
+   "sessions": 14,
+   "rounds": 67,
+   "images": 14,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_b2df4028": {
+   "sessions": 14,
+   "rounds": 61,
+   "images": 15,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_b32e0e0c": {
+   "sessions": 11,
+   "rounds": 65,
+   "images": 10,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_b669fe29": {
+   "sessions": 11,
+   "rounds": 54,
+   "images": 11,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_b6e62c47": {
+   "sessions": 11,
+   "rounds": 54,
+   "images": 13,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_b870dd66": {
+   "sessions": 12,
+   "rounds": 71,
+   "images": 13,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_b8835a41": {
+   "sessions": 14,
+   "rounds": 66,
+   "images": 14,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_b8ea22a9": {
+   "sessions": 12,
+   "rounds": 63,
+   "images": 14,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_bb85a14d": {
+   "sessions": 12,
+   "rounds": 66,
+   "images": 15,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_bc8f6ac8": {
+   "sessions": 12,
+   "rounds": 66,
+   "images": 16,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_bce18495": {
+   "sessions": 14,
+   "rounds": 61,
+   "images": 12,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_c12f3433": {
+   "sessions": 12,
+   "rounds": 63,
+   "images": 12,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_c2d322db": {
+   "sessions": 16,
+   "rounds": 66,
+   "images": 16,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_c35fa0a4": {
+   "sessions": 12,
+   "rounds": 66,
+   "images": 17,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_c5f81a77": {
+   "sessions": 12,
+   "rounds": 66,
+   "images": 12,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_c60123e2": {
+   "sessions": 12,
+   "rounds": 66,
+   "images": 13,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_c7168a53": {
+   "sessions": 13,
+   "rounds": 67,
+   "images": 13,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_c7849860": {
+   "sessions": 12,
+   "rounds": 64,
+   "images": 11,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_c81103f9": {
+   "sessions": 13,
+   "rounds": 71,
+   "images": 13,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_c893f30a": {
+   "sessions": 15,
+   "rounds": 74,
+   "images": 12,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_c9cfd8dc": {
+   "sessions": 14,
+   "rounds": 66,
+   "images": 11,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_c9e220d5": {
+   "sessions": 12,
+   "rounds": 70,
+   "images": 13,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_c9f8e24d": {
+   "sessions": 13,
+   "rounds": 71,
+   "images": 14,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_cb72f064": {
+   "sessions": 12,
+   "rounds": 63,
+   "images": 11,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_cb7b0203": {
+   "sessions": 13,
+   "rounds": 62,
+   "images": 13,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_cc5afaeb": {
+   "sessions": 12,
+   "rounds": 67,
+   "images": 13,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_cc937b3a": {
+   "sessions": 13,
+   "rounds": 65,
+   "images": 10,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_cd6481c1": {
+   "sessions": 13,
+   "rounds": 69,
+   "images": 13,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_d1cd766f": {
+   "sessions": 11,
+   "rounds": 61,
+   "images": 14,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_d5a5a7c2": {
+   "sessions": 19,
+   "rounds": 75,
+   "images": 9,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_d63111bc": {
+   "sessions": 15,
+   "rounds": 63,
+   "images": 14,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_d64f3447": {
+   "sessions": 18,
+   "rounds": 93,
+   "images": 9,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_d6b2bcd1": {
+   "sessions": 11,
+   "rounds": 63,
+   "images": 12,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_d6cf1d1a": {
+   "sessions": 21,
+   "rounds": 88,
+   "images": 8,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_d7ec5471": {
+   "sessions": 14,
+   "rounds": 73,
+   "images": 17,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_d844430e": {
+   "sessions": 13,
+   "rounds": 72,
+   "images": 14,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_d9af2d58": {
+   "sessions": 13,
+   "rounds": 69,
+   "images": 14,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_d9d6a06d": {
+   "sessions": 12,
+   "rounds": 64,
+   "images": 15,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_db4a16f9": {
+   "sessions": 11,
+   "rounds": 55,
+   "images": 12,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_db63b078": {
+   "sessions": 13,
+   "rounds": 68,
+   "images": 15,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_dcf500d2": {
+   "sessions": 11,
+   "rounds": 59,
+   "images": 14,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_df71f10a": {
+   "sessions": 16,
+   "rounds": 77,
+   "images": 10,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_df8ebc75": {
+   "sessions": 13,
+   "rounds": 71,
+   "images": 15,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_e0118d9b": {
+   "sessions": 14,
+   "rounds": 64,
+   "images": 14,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_e0a534a4": {
+   "sessions": 10,
+   "rounds": 63,
+   "images": 10,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_e386dd1a": {
+   "sessions": 19,
+   "rounds": 83,
+   "images": 9,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_e873e450": {
+   "sessions": 14,
+   "rounds": 66,
+   "images": 12,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_e93a7053": {
+   "sessions": 12,
+   "rounds": 63,
+   "images": 14,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_e97bd823": {
+   "sessions": 14,
+   "rounds": 66,
+   "images": 12,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_ea6cbb9c": {
+   "sessions": 10,
+   "rounds": 56,
+   "images": 13,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_ee6d5292": {
+   "sessions": 14,
+   "rounds": 74,
+   "images": 12,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_ee8b644f": {
+   "sessions": 15,
+   "rounds": 63,
+   "images": 14,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_ef3f5811": {
+   "sessions": 12,
+   "rounds": 65,
+   "images": 14,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_f15580d3": {
+   "sessions": 12,
+   "rounds": 70,
+   "images": 15,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_f3f572b6": {
+   "sessions": 12,
+   "rounds": 64,
+   "images": 16,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_f5fcd356": {
+   "sessions": 13,
+   "rounds": 66,
+   "images": 15,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_f65940a6": {
+   "sessions": 13,
+   "rounds": 73,
+   "images": 13,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_f7f8980e": {
+   "sessions": 12,
+   "rounds": 68,
+   "images": 13,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_f94ea3e3": {
+   "sessions": 14,
+   "rounds": 65,
+   "images": 15,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_f9ccc238": {
+   "sessions": 12,
+   "rounds": 74,
+   "images": 17,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_fcd85c4f": {
+   "sessions": 12,
+   "rounds": 67,
+   "images": 15,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_fde3fcb7": {
+   "sessions": 19,
+   "rounds": 86,
+   "images": 11,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_febe6d49": {
+   "sessions": 12,
+   "rounds": 63,
+   "images": 12,
+   "images_missing": 0,
+   "qas": 1
+  },
+  "memlens_q_fef9bfe3": {
+   "sessions": 12,
+   "rounds": 57,
+   "images": 14,
+   "images_missing": 0,
+   "qas": 1
+  }
+ },
+ "totals": {
+  "sessions": 2613,
+  "rounds": 12862,
+  "images": 2494,
+  "images_missing": 0,
+  "qas": 195
+ },
+ "qas_by_category": {
+  "AR": 22,
+  "MSR": 35,
+  "IE": 61,
+  "TR": 48,
+  "KU": 29
+ }
+}

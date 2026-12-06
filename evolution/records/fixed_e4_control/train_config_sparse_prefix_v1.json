@@ -1,0 +1,27 @@
+{
+  "schema_version": "fixed-e4-sparse-prefix-continuation-v1",
+  "status": "READY_CONTINUOUS_104",
+  "seed": 42,
+  "initializer": {
+    "kind": "cumulative_step_10_policy",
+    "optimizer_state_restored": false
+  },
+  "learning_harness": {
+    "policy": "fixed_for_entire_control",
+    "credit_assignment": "final_state_anchored_loao_v1_with_support_confined_variance_control"
+  },
+  "training": {
+    "optimizer_step_offset": 10,
+    "max_optimizer_steps": 104,
+    "checkpoint_milestones": [32, 64, 104],
+    "evaluation_milestones": [32, 64, 104],
+    "data_schedule_steps": 10,
+    "schedule_segment_count": 12,
+    "prefix_refresh_milestones": [10, 32, 64],
+    "prefix_bank_scope": "all_181_episode_keys",
+    "learning_rate": 0.00001,
+    "groups_per_step": 8,
+    "rollouts_per_group": 8,
+    "total_h200_gpus": 56
+  }
+}

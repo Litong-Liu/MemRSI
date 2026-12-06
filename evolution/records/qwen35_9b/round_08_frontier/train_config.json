@@ -1,0 +1,82 @@
+{
+  "schema_version": "learning-harness-frontier-round-v1",
+  "round": 8,
+  "status": "COMPLETE_REJECTED",
+  "parent_frontier": {
+    "round": 6,
+    "checkpoint": "artifacts/learning_harness_evolution_qwen_v1/round_06_frontier/runs/frontier_r4_adaptive_boundaries_loao_exact10_20261027T060400Z/runtime/training/step-10-final",
+    "adapter_sha256": "5e7512413c66cd0e5d9c8243adb770fa7519793e6b5bcea27074c90d42d2a413",
+    "formal_judge_mean": 0.8720657276995305
+  },
+  "proposal": {
+    "model": "Qwen3.5-9B",
+    "precision": "bfloat16",
+    "thinking_for_final_scientific_repair": true,
+    "title": "Confidence-Aware Advantage Shrinkage for All Segments",
+    "artifact": "artifacts/learning_harness_evolution_qwen_v1/round_08_frontier/proposer/qwen35_bf16_v3_reasoning_repair/proposal.json",
+    "proposal_sha256": "67e7a437f11d3c7630c11dd241d06d08f106b088b3f49b8997daf810572c85b7",
+    "original_single_proposal_sha256": "f99b72199c236173ef88a64962a693dea3a8c355cc2c6a9f63a3fd8d2a760c17",
+    "scientific_repair": true,
+    "candidate_count": 1,
+    "portfolio_search": false
+  },
+  "modification": {
+    "granularity": "session",
+    "credit_assignment": "final_state_anchored_loao_v1_with_confidence_aware_shrinkage",
+    "boundary_operations": [
+      "UPDATE",
+      "DELETE"
+    ],
+    "segment_mass_allocation": "equal_over_active_segments",
+    "confidence": "n_scored / (n_scored + 4.0)",
+    "shrinkage_baseline": "uniform_conserved_segment_mass",
+    "shrinkage_target": "directional_loao_deviation_from_uniform",
+    "trajectory_advantage_mass_conserved": true,
+    "unscored_actions_masked": true,
+    "counterfactual_selection_strategy": "evidence_priority_v1",
+    "max_ablations_per_trajectory": 4,
+    "max_answer_qa_calls_per_trajectory": 16,
+    "reward_change": false,
+    "extra_model_calls": 0
+  },
+  "training": {
+    "policy_initializer": "parent_frontier",
+    "kl_reference": "parent_frontier",
+    "learning_rate": 0.000001,
+    "learning_rate_cap": 0.000001,
+    "optimizer_steps": 10,
+    "ddp_world_size": 8,
+    "groups_per_step": 8,
+    "rollouts_per_group": 8,
+    "trajectories_per_step": 64,
+    "seed": 42,
+    "total_h200_gpus": 56
+  },
+  "prefix_cache": {
+    "mode": "rebuild_content_bound_exact80_with_vllm",
+    "initializer_adapter_sha256": "5e7512413c66cd0e5d9c8243adb770fa7519793e6b5bcea27074c90d42d2a413",
+    "short_schedule_sha256": "f04965840a4e4c6c6867c43799958c5695fb32b7031d826bdc955443a19641cd",
+    "expected_key_count": 80
+  },
+  "prelaunch_validation": {
+    "router_tests_passed": 26,
+    "combined_relevant_tests_passed": 74,
+    "historical_source_identity_tests_deselected": 1,
+    "randomized_conservation_cases_passed": 1000,
+    "git_diff_check_passed": true
+  },
+  "retention": {
+    "primary_metric": "frozen_426_example_judge_mean",
+    "strictly_greater_than": 0.8720657276995305,
+    "rejected_candidates_never_parent_next_round": true
+  },
+  "outcome": {
+    "training_run": "artifacts/learning_harness_evolution_qwen_v1/round_08_frontier/runs/frontier_r6_confidence_aware_shrinkage_exact10_20261027T094251Z",
+    "optimizer_steps": 10,
+    "candidate_adapter_sha256": "33f73962b75632fb6786e5eb5b58a2862d15f0c3832d24961fe108bc4782bdad",
+    "formal_judge_mean": 0.8673708920187794,
+    "formal_primary_delta": -0.0046948356807511304,
+    "decision": "REJECT",
+    "retained_frontier_round": 6
+  }
+}
